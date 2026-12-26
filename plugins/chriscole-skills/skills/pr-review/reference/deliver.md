@@ -2,7 +2,7 @@
 
 When what blocks is small, a comment is ceremony wrapped around work we could just do.
 
-**Invoked as `/pr-review loop`** → preflight already asked. Ask nothing here. **Without `loop`, but with a yes to fixing Noted bugs in the command** → that chooses **fix until green**. Whether to push, if the command didn't say, goes in loop.md L8's question. Either way, go
+**Invoked as `/pr-review loop`** → preflight already asked. Ask nothing here. **Without `loop`, but with `small bugs` named in the command** → the user asked for the fixes: that chooses **fix until green**, once the 7d report is out. Whether to push, if the command didn't say, goes in loop.md L8's question. Either way, go
 straight to [loop.md](./loop.md) L0, and come back to **Closing** below from its L8.
 
 **Whose branch it is does not enter this decision.** Not the author, not the remote, not whether we can push. Ask only, of the findings under **Change before merge**:
@@ -20,7 +20,7 @@ The question goes out in the 7d report's own message, in its closing block: the 
 
 **Decisions ride with the fix.** A finding with a **Decided** bullet is fixed the way it was decided, and a **Decided for you** entry needs nothing. Do not ask about them one by one; the report already invites an overrule. **Needs your decision** items are the exception: they wait for the user's answer, and are fixed only once they have one. Ask for it in the question below, by number, with the options. An answer that calls for a change puts the item in the fix batch; one that accepts the code goes in the found log as `stays`.
 
-**A pick that only changes comments or docs skips the loop.** Edit it here, have one `pr-review-verifier` check the new wording against the code, run the build when a compiled file changed, and commit. Push it on a yes to pushing, and take its line out of the noted log. The verdict stays as it was, with "since then only comments or docs changed" beside it.
+**A pick that only changes comments or docs skips the loop.** A pick is a number or a finding the user named after seeing the report. Edit it here, have one `pr-review-verifier` check the new wording against the code, run the build when a compiled file changed, and commit. Push it on a yes to pushing, and take its line out of the noted log. The verdict stays as it was, with "since then only comments or docs changed" beside it.
 
 **An older one on a branch of its own.** Add a worktree outside the repo, on a new branch from the default branch: `git worktree add -b <branch> <path> <remote>/<default branch>`. Run **fix once** there for it: settle its shape (loop.md L1), L2 to L5, then verify's V1, and V3 when a live check was approved. Leave the worktree, and say where it is and what passed, also when the fix failed. Open a PR for it only when the user asks.
 

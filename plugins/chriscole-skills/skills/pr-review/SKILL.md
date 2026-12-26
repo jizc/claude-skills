@@ -197,8 +197,9 @@ the thing to catch.
 | nothing at all | ask |
 
 **Answers that came with the command** are given: don't ask for them again. `yes` is a yes to pushing, updating the
-PR's description, the live check and fixing Noted bugs, `no` a no to all four. Naming some of them
-(`loop 12 push, small bugs`) is a yes to those, unless it says no, and a no to the rest. None of these answers whether
+PR's description and the live check, and under `loop` to fixing Noted bugs too. `no` is a no to all four. Naming some of them
+(`loop 12 push, small bugs`) is a yes to those, unless it says no, and a no to the rest. Without `loop`, the report
+comes before any change: a yes to pushing or the description covers what the user picks from it. None of these answers whether
 to take the base in: that offer has to be seen first.
 
 **With a PR, run this from the repo root before you read a log or the last endpoint.** A branch reviewed before it had
