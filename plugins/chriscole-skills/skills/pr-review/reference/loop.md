@@ -118,12 +118,12 @@ is not `brought`. The loop repairs what it broke: a `brought` finding that is on
 - **Change before merge** → `open`: this is what the loop fixes. One that no fixer can cure, a merge
   conflict or a false claim in the PR's description, → `author-step`.
 - **Decided for you** → `ruled-fine`. **Needs your decision** → `escalated`: nobody in the loop decides it.
-- **Noted** → `noted`. **Worth its own PR** → `adjacent`. Both stay out, except the ones the user picked: those go
-  in as `open`, marked `picked`. An older one that an earlier run listed is looked up again first, as SKILL.md 7c
-  says. With a yes to preflight's question about Noted bugs, so does every `noted` finding from the first review that
-  has not failed two attempts, where something goes wrong for whoever uses the product that didn't, or clearly less,
-  at the `<PR base>`. One that is only a missing test, clumsy wording or a broken rule
-  waits for a pick by number, and so does one that a later step turns up, unless it is `brought`.
+- **Noted** → `noted`. **Worth its own PR** → `adjacent`. Both stay out, except the Noted ones the user
+  picked and the older ones they folded in: those go in as `open`, marked `picked`. An older one that an earlier run
+  listed is looked up again first, as SKILL.md 7c says. With a yes to preflight's question about Noted bugs, so does
+  every `noted` finding from the first review that has not failed two attempts, where something goes wrong for whoever
+  uses the product that didn't, or clearly less, at the `<PR base>`. One that is only a missing test, clumsy wording or
+  a broken rule waits for a pick by number, and so does one that a later step turns up, unless it is `brought`.
 
 Later steps add `held`, `fixed`, `stuck`, `dropped`, and `candidate`: claimed, with no skeptic's verdict yet.
 
@@ -545,13 +545,13 @@ with the report. Of what is `open` now, the rounds an answer starts fix only wha
 4. **Anything else still `open`** — fix until green, from L2, same ledger, up to three more rounds.
 5. **`author-step`** items — take any of the actions, by number, as L1 says. Taking in the base is one more
    round, however many have run. Read author-step.md before you offer it: in a stack it takes a force push.
-6. **Noted** and **Worth its own PR** items — fix or fold any into this branch, by number as deliver.md
-   takes it, fix an older one on a branch of its own, or leave them; name the tracker if the repo has one. A pick joins the
-   ledger as L1 says, one a decider returned with its Repro and **Decided** line from
+6. **Noted** items — fix any here, by number as deliver.md takes it. **Worth its own PR** items — a branch of its own,
+   or an issue; name the tracker if the repo has one. Folding one in here is the user's idea, never offered. A
+   **Noted** pick or a fold joins the ledger as L1 says, one a decider returned with its Repro and **Decided** line from
    `<scratch>/pr-<n>-repros.md`, and runs one more round from L2, however many have run; the question says so. One
    that only changes comments or docs goes by deliver.md instead.
 7. **The push**, and the PR's description after it — on the user's own branch, when verify passed and nobody has asked
-   about them yet.
+   about them yet. A long description also gets the offer to write it from scratch (deliver.md **Closing**).
 
 An overrule of anything in **Decided for you** or a Fixed-by-the-loop decision is handled like 1, and
 logged as deliver.md says.

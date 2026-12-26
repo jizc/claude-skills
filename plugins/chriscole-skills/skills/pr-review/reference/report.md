@@ -118,8 +118,8 @@ Rules for the shape:
 - **No tables anywhere in the report.** Most of this is read in a terminal, where a markdown table wraps into rubble at the first long sentence. Labelled bullets say the same thing and survive any width.
 - **The labelled bullets are the finding**, exactly as the template shows: `What happens`, `Why`, `Repro`, `Fix` always; `Repro` is the finding's `REPRO`, copied. `Decided` only when step 6c chose among real alternatives; `PR says` only when the PR declared the behaviour. No other labels, nothing outside the bullets.
 - **Step back** lists each concept in the found log (SKILL.md **The PR's logs**) with findings from three runs or more, this run included, whatever their level, counting only runs after the one that holds its last answer: at most three, the ones with the most findings. A round of the loop that added a finding counts as a run. It also lists a cause in another system that this PR works around, once a finding or a decision rests on it: the *ask* is then whether to fix it there, once per PR. An unanswered **overlap** (SKILL.md step 1) goes first: its author, state and opening date take the place of the runs, *so far* is what both PRs do, and the *ask* is whether to stop, trim this PR, or go on. The *ask* is the one redesign that would have made those findings impossible, as a question. A redesign, a smaller scope, a fix in the other system or carrying on is the user's choice, and the section never moves the verdict.
-- **Step back, Decided for you, Needs your decision, Noted and Worth its own PR are numbered with the findings**, continuing the count, so "overrule 4", "fix 6" or "fold 9" is a thing a person can say.
-- **`not this PR's` in Decided for you and Needs your decision** appears only on an item decide.md marked so. A marked question also offers where a change would go: folded in here, or its own PR.
+- **Step back, Decided for you, Needs your decision, Noted and Worth its own PR are numbered with the findings**, continuing the count, so "overrule 4" or "fix 6" is a thing a person can say.
+- **`not this PR's` in Decided for you and Needs your decision** appears only on an item decide.md marked so. A marked question says that a change would go in a PR of its own.
 - ***still goes wrong*** is the decider's `COST`, on every decision that leaves a confirmed fault in the code: here, or at the end of a **Decided** bullet.
 - **A Noted entry is two lines**: what happens, and the fix. Its Repro waits in the noted log. It is listed by the run that finds it, like a **Worth its own PR** one; later runs only count it, in the footer, which drops that part when the log held nothing before this run. That count is the entries step 3 read that are still in the log, in the loop's report too. A decided one adds `↳ *decided:* <decision>`.
 - **Titles are plain language** — "The drag springs back half the time", not "Non-atomic reorder chain".
@@ -149,13 +149,13 @@ A **Noted** or **Worth its own PR** entry clears the same bar as any other: name
 
 Still open:
 
-- **1.** Change the design: one shared read returns the id and the data together, so no page can mix them up · one more round here
-- **2.** Add the two missing tests for the read order
-- **3.** Stop a large offline edit from overwriting a newer small one · older than this PR · new code in two files
+- **1.** Change the design: one shared read returns the id and the data together, so no page can mix them up · one more round here, and it touches every endpoint
+- **2.** Give the two new metrics useful buckets
+- **3.** Stop a large offline edit from overwriting a newer small one, a bug older than this PR: **3a** on a branch of its own · **3b** raise an issue
 - **4.** When the file is gone: **4a** say so and stop · **4b** make a new one
 - **5–9.** Fix the rest of **Noted**
 
-I'd take 1, 2 and 4a. 3 is bigger than the rest of this PR. Which do you want?
+The PR can merge as it is. I'd take 2, 3b and 4a, and leave 1 for work of its own. Which do you want?
 ```
 
 **What this run did** stands here and nowhere else in the message:
@@ -172,7 +172,7 @@ I'd take 1, 2 and 4a. 3 is bigger than the rest of this PR. Which do you want?
 - **A fix says what it adds to the PR** when that is more than a few lines. Read the code it touches first: the size is what the user weighs it by.
 - **Past eight lines**, the **Noted** and **Worth its own PR** entries you don't recommend share one line per section.
 
-**The last line** says in words which you would take, and why when it isn't obvious, and asks. A fix that doesn't block has to be small to be recommended. Work still running → it says what, and that nothing is needed from the user. Neither → it is the user's next step, like marking the PR ready.
+**The last line** says that the PR can merge as it is, when nothing blocks, then in words which you would take, and why when it isn't obvious, and asks. A fix that doesn't block has to be small to be recommended. Work still running → it says what, and that nothing is needed from the user. Neither → it is the user's next step, like marking the PR ready.
 
 **Reading the answer.** Numbers, letters, "fix 5", "fold 7, 9" and plain words all count, and a bare yes takes what the last line recommends, or the only line when it recommends nothing. A number without its letter means the recommended one. Can't tell which they mean → ask. One that comes while a round runs gets the round after it (loop.md L6).
 

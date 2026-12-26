@@ -159,7 +159,19 @@ The day after, two loops of two and three rounds ran on the new text. Both ended
 - **CI that ended green too early.** A deployment was done before the test runs had started, so the watch stopped.
   `watch-ci.sh` waits for the workflows that ran on the commit before.
 
-These four have been traced through the text too, and not yet seen in a run.
+The next loop on one of those PRs ran with these four in place. Its first verdict came after 15 minutes, where the one
+before had needed 40. It also found a blocker that the run before had passed over, and showed why:
+
+- **"Failed" was read as "did nothing".** The backwards finder had tried "an earlier step failed" on that route and
+  called it safe. The step had failed halfway, with part of its work saved. Stopping halfway is now a case of its own.
+- **A route got a reason of its own.** Another was "not reported", since it takes a crafted request. The next run
+  proved it as a security hole, wider than first thought. Such a route is now always a candidate finding.
+- **The PR's description kept growing**, from 3,900 to 9,200 characters over eight edits, with a line for most fixes and
+  tests. An edit may no longer make it longer, and past 5,000 characters the report offers to write it from scratch.
+
+A plain review with `yes` in the command also fixed four small things before it had shown a report. And offers to fold in
+older bugs are what made one stack of PRs grow. So without `loop` nothing changes before the user has picked it, and an
+older bug is offered a branch or an issue, not a place in the PR.
 
 ## pr-review: why it looks for somebody else's PR first
 

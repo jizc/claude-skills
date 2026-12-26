@@ -66,7 +66,7 @@ cat "$(git rev-parse --git-common-dir)/pr-review-overrides.md" 2>/dev/null
 - **decided, `CHANGE: none`** → the report's **Decided for you** section, so the user can see what was ruled fine and why, with the decider's `COST`: what still goes wrong. A change it asks for in the PR's text is a finding of its own.
 - **escalate** → **Needs your decision**, with the decider's `QUESTION` and the bar it cleared.
 
-**Rule on 7c for each question that lands in Decided for you or Needs your decision too**, as if the answer were that the code has to change. Mark one this PR does not own `not this PR's`, in the report and in its repros entry below: [deliver.md](./deliver.md) asks where a change to it goes. Items from loop.md's L2b skip this; they are this PR's, or already folded in.
+**Rule on 7c for each question that lands in Decided for you or Needs your decision too**, as if the answer were that the code has to change. Mark one this PR does not own `not this PR's`, in the report and in its repros entry below: [deliver.md](./deliver.md) says where a change to it goes. Items from loop.md's L2b skip this; they are this PR's, or already folded in.
 
 **Append the `REPRO` of every item in those two sections**, chosen as above, to `<scratch>/pr-<n>-repros.md`, under its `path:line` and title: as you apply it here, and again for each item loop.md's L2b sends there. Append that of each item a decider returned and 7c sends to **Noted** or **Worth its own PR** too, with its decision. A fix the user asks for, by answering or overruling, or by picking or folding in one of these, starts from that file.
 

@@ -2,8 +2,9 @@
 
 When what blocks is small, a comment is ceremony wrapped around work we could just do.
 
-**Invoked as `/pr-review loop`** → preflight already asked. Ask nothing here. **Without `loop`, but with `small bugs` named in the command** → the user asked for the fixes: that chooses **fix until green**, once the 7d report is out. Whether to push, if the command didn't say, goes in loop.md L8's question. Either way, go
-straight to [loop.md](./loop.md) L0, and come back to **Closing** below from its L8.
+**Invoked as `/pr-review loop`** → preflight already asked. Ask nothing here. Go straight to [loop.md](./loop.md) L0, and come back to **Closing** below from its L8.
+
+**Without `loop`** → nothing is fixed before the user has picked it from the report. `small bugs` in the command makes the question below recommend those too, with **fix until green**.
 
 **Whose branch it is does not enter this decision.** Not the author, not the remote, not whether we can push. Ask only, of the findings under **Change before merge**:
 
@@ -12,9 +13,9 @@ straight to [loop.md](./loop.md) L0, and come back to **Closing** below from its
 
 Both yes, fixing wins. Otherwise comment: a finding that needs the author's decision, or a fix that reshapes the change. With no PR, or on the user's own, the report on screen is the comment: post it there only when they ask.
 
-**Noted findings and Worth-its-own-PR findings sit outside this decision.** Each one is the user's call: fix a Noted one or leave it, fold an older one into this branch, fix it on a branch of its own, or raise it for later. Leave both out of the fix batch until the user picks them — every fix grows the diff the author has to defend, and brings a test and another re-review along. A PR comment carries the Noted list, without the line that asks for a number, and leaves the older ones out until they are picked.
+**Noted findings and Worth-its-own-PR findings sit outside this decision.** Each one is the user's call: fix a Noted one or leave it, and put an older one on a branch of its own or raise it for later. Leave both out of the fix batch until the user picks them — every fix grows the diff the author has to defend, and brings a test and another re-review along. So an older one is folded in here only when the user asks for that unprompted. A PR comment carries the Noted list, without the line that asks for a number, and leaves the older ones out until they are picked.
 
-**Nothing under Change before merge, and no open decision that would Block** → the PR is ready as it is, so recommend leaving it. Ask only about what is there, in report.md's **Where it stands** block: which **Noted** items to fix and which **Worth its own PR** ones to fold in or raise, by number, and whether to push those changes and update the PR's description (as **Whose push** below says); what to do about a **Step back** entry; and, on somebody else's PR, whether to post the comment. A pick here runs as **fix once**, one round, and the question says so, unless it only changes comments or docs (below). Nothing on that list → ask nothing, and go to **Closing**.
+**Nothing under Change before merge, and no open decision that would Block** → the PR can merge as it is, and the block's last line says that first. Ask only about what is there, in report.md's **Where it stands** block: which **Noted** items to fix and which **Worth its own PR** ones to put on a branch of their own or raise, by number, and whether to push those changes and update the PR's description (as **Whose push** below says); what to do about a **Step back** entry; and, on somebody else's PR, whether to post the comment. A pick here runs as **fix once**, one round, and the question says so, unless it only changes comments or docs (below). Nothing on that list → ask nothing, and go to **Closing**.
 
 The question goes out in the 7d report's own message, in its closing block: the user decides fix or comment from the findings above it.
 
@@ -22,9 +23,9 @@ The question goes out in the 7d report's own message, in its closing block: the 
 
 **A pick that only changes comments or docs skips the loop.** A pick is a number or a finding the user named after seeing the report. Edit it here, have one `pr-review-verifier` check the new wording against the code, run the build when a compiled file changed, and commit. Push it on a yes to pushing, and take its line out of the noted log. The verdict stays as it was, with "since then only comments or docs changed" beside it.
 
-**An older one on a branch of its own.** Add a worktree outside the repo, on a new branch from the default branch: `git worktree add -b <branch> <path> <remote>/<default branch>`. Run **fix once** there for it: settle its shape (loop.md L1), L2 to L5, then verify's V1, and V3 when a live check was approved. Leave the worktree, and say where it is and what passed, also when the fix failed. Open a PR for it only when the user asks.
+**An older one on a branch of its own.** Add a worktree outside the repo, on a new branch from the default branch: `git worktree add -b <branch> <path> <remote>/<default branch>`. Run **fix once** there for it: settle its shape (loop.md L1), L2 to L5, then verify's V1, and V3 when a live check was approved. Leave the worktree, and say where it is and what passed, also when the fix failed. Open a PR for it only when the user asks. It stays `adjacent`, and its line in the noted log names the branch.
 
-**A change to older code needs a place.** When an answer or an overrule calls for a change to an item marked `not this PR's`, the user also picks where it goes: folded in here, or **Worth its own PR**. An answer that says to fix it here is the fold; one that only says what the code should do ("yes, it should reject") leaves the place open, so ask. A fold joins the ledger as `open`, marked `picked`, with the answer as its **Decided** line. The rest move to **Worth its own PR** (`adjacent` in the ledger), out of the fix batch, with the answer added as the **Decided** line of their entry in `<scratch>/pr-<n>-repros.md`.
+**A change to older code goes in a PR of its own.** When an answer or an overrule calls for a change to an item marked `not this PR's`, move it to **Worth its own PR** (`adjacent` in the ledger), out of the fix batch, with the answer added as the **Decided** line of its entry in `<scratch>/pr-<n>-repros.md`, and its line in the noted log, marked `older` and `decided`. **Still open** then offers it a branch or an issue. An answer that says to fix it here is a fold: it joins the ledger as `open`, marked `picked`, with the answer as its **Decided** line.
 
 **An overrule is a lesson, so write it down.** When the user overrules a decision — "4 should reject, not default" — do it their way, then append one line to the overrides log:
 
@@ -44,7 +45,7 @@ Ask in report.md's **Where it stands** block, whose last line recommends one, wi
 
 A **Step back** entry has a line of its own, with a letter for each way that fits: the redesign here (loop.md L8, item 3), or as work of its own, or a smaller scope. A pick there leaves out of the fix what it would replace.
 
-On fix, the **Noted** and **Worth its own PR** lists are asked in loop.md L8's question. On comment, ask about them separately, and name the tracker if the repo has one. Either way, take the answer by number — "fix 5", "fold 7, 9", "fold all", "none" — reading each number against the report the user is answering, since L8's report counts afresh. A "fix" that reaches into **Worth its own PR** ("fix 1-10") starts with the rest, and asks where those go: here, or on a branch of their own. A pick given up front, alongside the fix choice, counts: those items join the fix batch from the start. So does one from an earlier run's noted log, named by its title. A finding that takes a base merge or an edit to the PR's text (loop.md L1, `author-step`) is left out of both fix choices unless its number comes with the choice: name those in the question.
+On fix, the **Noted** and **Worth its own PR** lists are asked in loop.md L8's question. On comment, ask about them separately, and name the tracker if the repo has one. Either way, take the answer by number — "fix 5", "fold 7, 9", "fold all", "none" — reading each number against the report the user is answering, since L8's report counts afresh. A "fix" that reaches into **Worth its own PR** ("fix 1-10") starts with the rest, and puts those on a branch of their own. A pick given up front, alongside the fix choice, counts: those items join the fix batch from the start. So does one from an earlier run's noted log, named by its title. A finding that takes a base merge or an edit to the PR's text (loop.md L1, `author-step`) is left out of both fix choices unless its number comes with the choice: name those in the question.
 
 Fixes are always committed locally — editing and running checks is reversible on any branch, so where they land is never a reason not to do the work.
 
@@ -82,7 +83,7 @@ Push only what verify passed, or what changed only comments or docs since. On th
 - evidence that no longer holds;
 - an older bug that was folded in from **Worth its own PR**. The base has it too, so the reader needs to know, but it only rides along. Give those a short list of their own after the main story, "Also fixed along the way" or the place the repo's template has for it. One line each: what went wrong, for whom, and that it is older than this PR. The title, the summary and the main evidence stay about what the PR is for.
 
-Rewrite those sentences where they stand, with `gh pr edit <n> --body-file <file>`. The review, its rounds and its fixes are not mentioned, and the text gets no longer unless the PR does more, a folded-in fix included. When it has already grown into a log of earlier fixes, offer to write it from scratch, from the diff against the base and in the repo's template. **Where it stands** says what changed. Not pushed yet → leave it, say so, and offer it for after the push.
+Rewrite those sentences where they stand, with `gh pr edit <n> --body-file <file>`. The review, its rounds and its fixes are not mentioned. **It ends no longer than it was** (`wc -m` before and after): for each line that goes in, a less useful one comes out, first those that only name the test for one fix. Longer than about 5,000 characters, also when nothing needed changing → **Still open** offers to write it from scratch, from the diff against the base and in the repo's template, and says how long it is now. **Where it stands** says what changed. Not pushed yet → leave it, say so, and offer it for after the push.
 
 The record:
 

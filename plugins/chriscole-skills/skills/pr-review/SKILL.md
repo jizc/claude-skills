@@ -564,7 +564,7 @@ Both yes, and it belongs in its own PR. It is a separate change with a separate 
 
 The second question is the one that does the work. A defect can predate the branch and still block this merge — when a new call site is the first thing to reach the old bug, or the feature cannot work until it is fixed, this PR has made it live. This PR owns that one: say the code is older than the branch.
 
-Adjacent findings do not move the verdict — a PR that sits next to an older bug is still mergeable. They go in their own section, so the user can choose: fold it in here, or raise it as its own piece of work. Add each one's line to the waiting file, marked `older`. If **Noted before** holds it already, do neither. A question about older code that was decided gets such a line too, with the decision.
+Adjacent findings do not move the verdict — a PR that sits next to an older bug is still mergeable. They go in their own section, so the user can give one a branch or an issue of its own. Add each one's line to the waiting file, marked `older`. If **Noted before** holds it already, do neither. A question about older code that was decided gets such a line too, with the decision.
 
 **Already covered → leave it out of the report.** Before you list an adjacent finding, look for it in the open PRs, whoever wrote them (`overlaps.sh <fixed-point> -- <its files>`), and by symptom in the tracker, as in step 1. When a PR's diff fixes this cause, or an issue names this fault, nobody has anything left to do about it here. Its line still goes in the waiting file, with that PR or issue, and in the discarded file. One that is only partly covered is listed with what is left.
 

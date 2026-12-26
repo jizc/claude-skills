@@ -34,7 +34,7 @@ One `pr-review-finder`, in the same message as the area finders:
 >
 > 1. **Find the acts**: every line where the outcome happens to the person who meets it. The call that sends, writes, deletes, starts or lets in, or the check that should have stopped it and passed. An act is often in code the diff leaves alone, in another program that reads what this one writes: follow the data there.
 > 2. **Walk out from each act** through its callers to where each route starts: a click, a key, a timer, a startup, a retry, an undo, a message, another person or process doing the same thing. Search for the callers. Every one the search finds is on a line in `TRACED`, on a route that holds or one that doesn't.
-> 3. **Name the guard** on each route, the line that stops the outcome there, and try to get past it. The input comes twice, or early. The state it checked changes before the act runs. An earlier step failed, was cancelled or never ran. The app restarted in between. It has nothing to compare, and passes. Read the guard's code and whatever sets the state it reads: its name, its comment and its test say what it was meant to do.
+> 3. **Name the guard** on each route, the line that stops the outcome there, and try to get past it. The input comes twice, or early. The state it checked changes before the act runs. An earlier step failed, was cancelled or never ran. It stopped halfway, with part of its work done. The app restarted in between. It has nothing to compare, and passes. Read the guard's code and whatever sets the state it reads: its name, its comment and its test say what it was meant to do.
 >
 > An outcome about following the docs has other acts: write a few uses from the docs alone, in `<scratch>`, and run them. Each one is a route.
 >
@@ -55,7 +55,7 @@ One `pr-review-finder`, in the same message as the area finders:
 > <outcome number> | not traced — <why>
 > ```
 > The result is one of these:
-> - `holds — tried: <twice | early | state changed before the act | an earlier step failed | restarted> → <the line that stops each>`. List every one that can happen on this route. For a use written from the docs: `holds — ran`. What the guard is for is no reason that it holds.
+> - `holds — tried: <twice | early | state changed before the act | an earlier step failed | stopped halfway | restarted> → <the line that stops each>`. List every one that can happen on this route. For a use written from the docs: `holds — ran`. What the guard is for is no reason that it holds.
 > - `reaches — <the finding>`
 > - `known — <an entry marked older under Noted before, or one under Refuted before>`
 > - `declared — "<the PR's sentence that leaves it open>"`
@@ -65,6 +65,7 @@ One `pr-review-finder`, in the same message as the area finders:
 Its findings join the candidate pool and go through a skeptic in step 6 like any other.
 
 Then read `TRACED`. An outcome counts as traced when each of its acts has a route, and each route has one of the
-four results. A `holds` that only says what the guard is for is none of them. Send what isn't traced back once,
-together, quoting what is missing. The report says how many were traced, names what still isn't, and counts an
+four results. A `holds` that only says what the guard is for is none of them. Neither is a reason of its own, such as
+"not reported" or "needs a crafted request": that route counts as `reaches`, and goes to a skeptic. Send the rest that
+isn't traced back once, together, quoting what is missing. The report says how many were traced, names what still isn't, and counts an
 outcome with a `declared` route as left open by the PR instead.
