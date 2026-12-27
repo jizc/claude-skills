@@ -500,6 +500,7 @@ fixes, also `🔁 <k> rounds · <n> fixed in <c> commits` and `🔬 verify **pas
   fix failed, in one line each.
 - **📝 Noted** — every `noted` finding, from the first review and each round. One marked `brought` names
   the commit that brought it, and what worked before. A `picked` one that came back says why it was not fixed.
+  Others that the user has turned down in this run are only counted, in the footer.
 
 The verdict is **✅ Approve** only when nothing that Blocks is left — `open`, `escalated`, `stuck` or
 `author-step` — and the tree is proved: verify passed at the commit being reported, or nothing was
@@ -526,8 +527,9 @@ ever comes back, it is news. Do it again after the answer, and put back the line
    **Where it stands** block alone.
 
 **Then print it whole, and end the same message with report.md's Where it stands block.** Its choices are the ones
-below that apply, in this order. None applies → ask nothing: do what **After the answer** says first, and end the turn
-with the report. Of what is `open` now, the rounds an answer starts fix only what the answer names:
+below that apply, in this order, each asked in the one place that block's rules give it. None applies → ask nothing:
+do what **After the answer** says first, and end the turn with the report. Of what is `open` now, the rounds an
+answer starts fix only what the answer names:
 
 1. **Needs your decision** items — an answer that accepts the code as it is makes its item `ruled-fine`. The
    others become **Decided** lines, each item's `REPRO` from `<scratch>/pr-<n>-repros.md` becomes its Repro
@@ -541,9 +543,10 @@ with the report. Of what is `open` now, the rounds an answer starts fix only wha
    `noted` or `adjacent`, before the verdict is restated. One of them marked `brought` is asked about the same way
    before any push. One more round runs from L2, same ledger, with the fault as `open`, marked `picked` unless it
    Blocks, and the user's answer in place of its **Decided** line.
-3. **Step back** entries — the redesign here, or as work of its own, a smaller scope, a fix in the other system, or
-   carry on with the design as it is. Here, it runs one more round, however many have run, as L1 says. The other
-   three are work outside the loop, and so is what they would replace. Log the answer (SKILL.md **The PR's logs**).
+3. **Step back** entries — the redesign here, on this PR's branch, a smaller scope, an issue for a redesign of older code
+   or a fix in the other system, or carry on with the design as it is. deliver.md says which to offer. Here, it runs one
+   more round, however many have run, as L1 says, with its skeptic and re-review. The others are work outside the loop,
+   and so is what they would replace. Log the answer (SKILL.md **The PR's logs**).
 4. **Anything else still `open`** — fix until green, from L2, same ledger, up to three more rounds.
 5. **`author-step`** items — take any of the actions, by number, as L1 says. Taking in the base is one more
    round, however many have run. Read author-step.md before you offer it: in a stack it takes a force push.

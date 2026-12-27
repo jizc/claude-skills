@@ -183,6 +183,14 @@ The next PR's loop approved after 50 minutes and found no fault in the code, onl
   likely a fault is now counts, and a line that an answer closed stays closed.
 - **A false red.** The full test run overlapped with a red check, and compiled the code that the check had broken.
 
+The reports after that listed each open finding twice: in its section, and again under **Still open** at the end. One
+listed four a third time when CI ended, three of which the user had already left out. So a numbered entry is now the
+offer itself, and the end only says which to take.
+
+One of them offered a redesign of the PR's own code only "as work of its own". The user picked it, and got a second
+branch they didn't want, with a commit that no other agent had checked: "I can't manage so many branches". So a redesign
+now goes in the PR, as a round of the loop, and a new branch is made only for an older bug, when the answer picks it.
+
 ## pr-review: why it looks for somebody else's PR first
 
 Over a week, one author's stack of canvas fixes got over twenty reviews. Then it turned out that five open PRs by two

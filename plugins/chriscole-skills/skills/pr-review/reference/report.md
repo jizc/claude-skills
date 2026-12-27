@@ -65,7 +65,7 @@ One change of design would prevent what these entries describe. None of them hol
 
 - **<k>. <concept, plain words>** · runs <list> · <count> findings
   ↳ *so far:* <two or three of their titles>
-  ↳ *ask:* <"Should …?": the redesign that would make this kind of fault impossible>
+  ↳ *ask:* <"Should …?": the redesign that would make this kind of fault impossible> **<k>a** here, in this PR · **<k>b** carry on as it is
 
 ---
 
@@ -83,7 +83,7 @@ Ruled fine as it is. Reply with the number to overrule one.
 
 Only you can make these calls.
 
-- **<k>. <title, a few words>** · `path:line` · <not this PR's> — <the question, with its options, in plain words>
+- **<k>. <title, a few words>** · `path:line` · <not this PR's> — <the question, in plain words> **<k>a** <one option> · **<k>b** <another>
   ↳ *because* <irreversible | security | no evidence either way | every option leaves something that blocks | the profile says ask>
 
 ---
@@ -93,20 +93,20 @@ Only you can make these calls.
 None of it holds up the merge. Reply with a number to have it fixed.
 
 - **<k>. <title, a few words>** · `path:line` — <what happens, plain words>
-  ↳ *fix:* <one sentence>
+  ↳ *fix:* <one sentence> · <what it adds to the PR, when that is more than a few lines>
 
 ---
 
 ## 📌 Worth its own PR · <n>
 
-Pre-existing, and this change works without them. None of it blocks the merge.
+Pre-existing, and this change works without them. None of it blocks the merge. Reply with a number and **a** for a branch of its own, or **b** for an issue.
 
 - **<k>. <title, a few words>** · `path:line` — <what happens, plain words> — <who sees it, and when>
   ↳ *present since* <before this branch | commit>
 
 ---
 
-🗂️ Discarded reasoning: `<path>` · noted by earlier runs: <n>, in `<the noted log's path>`
+🗂️ Discarded reasoning: `<path>` · noted by earlier runs: <n>, in `<the noted log's path>` · turned down in this run: <n>
 ```
 
 Rules for the shape:
@@ -121,7 +121,7 @@ Rules for the shape:
 - **Step back, Decided for you, Needs your decision, Noted and Worth its own PR are numbered with the findings**, continuing the count, so "overrule 4" or "fix 6" is a thing a person can say.
 - **`not this PR's` in Decided for you and Needs your decision** appears only on an item decide.md marked so. A marked question says that a change would go in a PR of its own.
 - ***still goes wrong*** is the decider's `COST`, on every decision that leaves a confirmed fault in the code: here, or at the end of a **Decided** bullet.
-- **A Noted entry is two lines**: what happens, and the fix. Its Repro waits in the noted log. It is listed by the run that finds it, like a **Worth its own PR** one; later runs only count it, in the footer, which drops that part when the log held nothing before this run. That count is the entries step 3 read that are still in the log, in the loop's report too. A decided one adds `↳ *decided:* <decision>`.
+- **A Noted entry is two lines**: what happens, and the fix. Read the code the fix touches before you give its size: that is what the user weighs it by. Its Repro waits in the noted log. It is listed by the run that finds it, like a **Worth its own PR** one; later runs only count it, in the footer, which drops that part when the log held nothing before this run, and the turned-down count when it is 0. That count is the entries step 3 read that are still in the log, in the loop's report too. A decided one adds `↳ *decided:* <decision>`.
 - **Titles are plain language** — "The drag springs back half the time", not "Non-atomic reorder chain".
 - **`---` between sections only**, never between findings.
 - **The emoji vocabulary is closed**: the template's, 🛑 and ❌ as the rules above use them, plus 🔁 and 🔧 after the fix loop, ⚠️ on a `↳` line flagging an unproved fix, and 🏁 and ⚠️ in **Where it stands**. One per heading, none in a finding's sentences.
@@ -147,15 +147,11 @@ A **Noted** or **Worth its own PR** entry clears the same bar as any other: name
 - **PR description:** updated, where it said how the reads work.
 - **⚠️ Not checked:** nobody has run the live check again since the last fix.
 
-Still open:
+Still open, besides the numbered entries above:
 
-- **1.** Change the design: one shared read returns the id and the data together, so no page can mix them up · one more round here, and it touches every endpoint
-- **2.** Give the two new metrics useful buckets
-- **3.** Stop a large offline edit from overwriting a newer small one, a bug older than this PR: **3a** on a branch of its own · **3b** raise an issue
-- **4.** When the file is gone: **4a** say so and stop · **4b** make a new one
-- **5–9.** Fix the rest of **Noted**
+- **10.** Write the PR description from scratch: it is about 6,000 characters now
 
-The PR can merge as it is. I'd take 2, 3b and 4a, and leave 1 for work of its own. Which do you want?
+The PR can merge as it is. I'd take 2 (useful buckets for the new metrics) and 3b (an issue for the lost offline edit), and leave the rest. Which do you want?
 ```
 
 **What this run did** stands here and nowhere else in the message:
@@ -165,17 +161,17 @@ The PR can merge as it is. I'd take 2, 3b and 4a, and leave 1 for work of its ow
 - **Nothing changed** → one line that says so.
 - **⚠️ Not checked**: whatever makes the verdict weaker than it sounds. A check that ran before the last change, an outcome nobody traced, a finding without a skeptic, a pass that was skipped. Nothing → no line.
 
-**Still open** has a line for every choice this step asks about. Later messages keep only the lines that are open after the user's last answer, which can also close a line it doesn't mention (**Reading the answer**):
+**Each choice stands in one place in a message**, so the user has one list to answer:
 
-- **Each line stands alone**: what the user gets by picking it, clear to somebody who skipped the report.
-- **The numbers are the report's.** A choice with no entry, like the push, takes the next free one. Several ways to settle one entry get letters.
-- **A fix says what it adds to the PR** when that is more than a few lines. Read the code it touches first: the size is what the user weighs it by.
-- **Past eight lines**, the **Noted** and **Worth its own PR** entries you don't recommend share one line per section.
+- **A numbered entry in the report is the offer.** Its ways to settle it, with their letters, and the size of its fix stand on the entry. The block names it again only in the last line, when you recommend it.
+- **Still open** is for a choice that has no entry, like the push. It takes the next free number. No such choice → leave out the list and its heading.
+- **A message without the report, after an answer**: **Still open** has a line for each choice that is open after that answer, under the report's number, clear on its own. The answer can also close one it doesn't mention (**Reading the answer**).
+- **A message without the report, and no answer since the last one**, like the end of CI: no list. The last line says that the choices above still stand, and repeats the recommendation.
 
-**The last line** says that the PR can merge as it is, when nothing blocks, then in words which you would take, and why when it isn't obvious, and asks. A fix that doesn't block has to be small to be recommended, and its fault likely to be met: one that takes a crash or a database error at the wrong moment is offered with that said, and not recommended, however bad the outcome. Work still running → it says what, and that nothing is needed from the user. Neither → it is the user's next step, like marking the PR ready.
+**The last line** says that the PR can merge as it is, when nothing blocks, then which you would take, each number with a few words on what it is, and why when it isn't obvious, and asks. A fix that doesn't block has to be small to be recommended, and its fault likely to be met: one that takes a crash or a database error at the wrong moment is offered with that said, and not recommended, however bad the outcome. Work still running → it says what, and that nothing is needed from the user. Neither → it is the user's next step, like marking the PR ready.
 
 **Reading the answer.** Numbers, letters, "fix 5", "fold 7, 9" and plain words all count, and a bare yes takes what the last line recommends, or the only line when it recommends nothing. A number without its letter means the recommended one. Can't tell which they mean → ask. One that comes while a round runs gets the round after it (loop.md L6).
 
-- **Turned down, by number or by a plain no** → noted in the ledger, and later questions in this run leave it out. For a **Step back** entry it means carry on.
-- **On a line of the block, and not mentioned** → the same, except a **Step back** entry, which stays open.
+- **Turned down, by number or by a plain no** → noted in the ledger, and later reports and questions in this run leave it out: the footer counts it. For a **Step back** entry it means carry on.
+- **Offered in the message they answer, and not mentioned** → the same, except a **Step back** entry, which stays open.
 - **Needs your decision**, and a fix that broke something (loop.md L8, item 2), close only on an answer to their question. A plain no and silence leave them open.
