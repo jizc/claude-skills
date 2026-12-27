@@ -173,6 +173,16 @@ A plain review with `yes` in the command also fixed four small things before it 
 older bugs are what made one stack of PRs grow. So without `loop` nothing changes before the user has picked it, and an
 older bug is offered a branch or an issue, not a place in the PR.
 
+The next PR's loop approved after 50 minutes and found no fault in the code, only missing tests. It showed four more costs:
+
+- **One gap at a time.** Every fix was a missing test for the same access rule. It took three rounds, and one more that the
+  user asked for, to cover every kind of record. A finder now goes through the whole rule before it reports one gap.
+- **A true description that nobody needed.** It passed as "still true", and the user then had it cut from about 4,500 to
+  2,900 characters. So being true is no longer enough: a part has to help somebody approve or merge.
+- **An unlikely bug, recommended three times.** It took a crash in the middle of a restore, and the user turned it down. How
+  likely a fault is now counts, and a line that an answer closed stays closed.
+- **A false red.** The full test run overlapped with a red check, and compiled the code that the check had broken.
+
 ## pr-review: why it looks for somebody else's PR first
 
 Over a week, one author's stack of canvas fixes got over twenty reviews. Then it turned out that five open PRs by two

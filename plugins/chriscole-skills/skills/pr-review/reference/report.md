@@ -165,14 +165,14 @@ The PR can merge as it is. I'd take 2, 3b and 4a, and leave 1 for work of its ow
 - **Nothing changed** → one line that says so.
 - **⚠️ Not checked**: whatever makes the verdict weaker than it sounds. A check that ran before the last change, an outcome nobody traced, a finding without a skeptic, a pass that was skipped. Nothing → no line.
 
-**Still open** has a line for every choice this step asks about, and in later messages for each one that is left:
+**Still open** has a line for every choice this step asks about. Later messages keep only the lines that are open after the user's last answer, which can also close a line it doesn't mention (**Reading the answer**):
 
 - **Each line stands alone**: what the user gets by picking it, clear to somebody who skipped the report.
 - **The numbers are the report's.** A choice with no entry, like the push, takes the next free one. Several ways to settle one entry get letters.
 - **A fix says what it adds to the PR** when that is more than a few lines. Read the code it touches first: the size is what the user weighs it by.
 - **Past eight lines**, the **Noted** and **Worth its own PR** entries you don't recommend share one line per section.
 
-**The last line** says that the PR can merge as it is, when nothing blocks, then in words which you would take, and why when it isn't obvious, and asks. A fix that doesn't block has to be small to be recommended. Work still running → it says what, and that nothing is needed from the user. Neither → it is the user's next step, like marking the PR ready.
+**The last line** says that the PR can merge as it is, when nothing blocks, then in words which you would take, and why when it isn't obvious, and asks. A fix that doesn't block has to be small to be recommended, and its fault likely to be met: one that takes a crash or a database error at the wrong moment is offered with that said, and not recommended, however bad the outcome. Work still running → it says what, and that nothing is needed from the user. Neither → it is the user's next step, like marking the PR ready.
 
 **Reading the answer.** Numbers, letters, "fix 5", "fold 7, 9" and plain words all count, and a bare yes takes what the last line recommends, or the only line when it recommends nothing. A number without its letter means the recommended one. Can't tell which they mean → ask. One that comes while a round runs gets the round after it (loop.md L6).
 

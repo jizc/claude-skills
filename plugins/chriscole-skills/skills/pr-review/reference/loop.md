@@ -291,14 +291,16 @@ failure-modes' "patch does not re-apply": stop.
 
 **A finding that is itself a missing or weak test** has only tests in `FILES`. Skip `hold.sh` for it: given
 no files, it acts on the whole tree. Make the fixer's `BREAK` edit, run the test, and undo the edit: it must
-fail with the edit in place, and pass without it.
+fail with the edit in place, and pass without it. Several edits go one at a time.
 
 **Then the author's lines**, whatever the fixer's `REVERSES` said. For each fixed finding, `authors-lines.sh
 <PR base> <start> -- <the finding's FILES and TEST>`: compared with `<start>`, it also sees a line that an earlier
 round rewrote or put back. A line it prints is held unless covered.
 
 **Then the machine**: the repo's build and full test suite, filtered, as step 2 does. It catches a fix in
-one group breaking another. When it is green, record in the ledger `machine green at tree
+one group breaking another. Start it when every red check has ended, a script in the background included, and
+`tree-id.sh` prints the id it printed before the first one: a build that overlaps a red check compiles the
+broken code. When it is green, record in the ledger `machine green at tree
 $(bash <skill dir>/scripts/tree-id.sh)`, its filtered totals, and for each fixed finding's `TEST` the line
 from that run showing it passed (grep its name from the runner's verbose or list output). Verify reuses
 this when nothing has changed since.
@@ -551,7 +553,7 @@ with the report. Of what is `open` now, the rounds an answer starts fix only wha
    `<scratch>/pr-<n>-repros.md`, and runs one more round from L2, however many have run; the question says so. One
    that only changes comments or docs goes by deliver.md instead.
 7. **The push**, and the PR's description after it — on the user's own branch, when verify passed and nobody has asked
-   about them yet. A long description also gets the offer to write it from scratch (deliver.md **Closing**).
+   about them yet. The offer to write the description from scratch goes here too, when deliver.md **Closing** calls for it.
 
 An overrule of anything in **Decided for you** or a Fixed-by-the-loop decision is handled like 1, and
 logged as deliver.md says.

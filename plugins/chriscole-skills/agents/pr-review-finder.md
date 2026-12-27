@@ -88,6 +88,8 @@ Search only the repo and the paths in your prompt, and stop every command you st
 
 A test earns its place by its **claim**: a behaviour a user or caller relies on, that a shipped bug would break. So a missing or weak test is a finding when you can state the claim, and name the edit to the production code that breaks it while every test stays green. That edit is the finding's trigger. Search the other tests before you say so: the one that would go red can live in another file, at the class that owns the behaviour.
 
+**One untested check of a rule → go through every check of that rule before you report it**: each kind of record, each connected id, each route that applies it (delete and restore, the first check and the one repeated later). Report the gaps together, with one edit per gap as the trigger: one finding for those whose loss would Block, one for the rest. The suggested fix is one test that runs over the kinds, where they share a shape.
+
 Look hardest at the rules whose missing test Blocks, by the **Severity** block, and at what holds when one of them fails halfway.
 
 These have no claim, so count them and move on: layout, styling and copy; a constant or a default; code with no branch of its own; the framework; a test double. A test this change deleted leaves a gap only when its claim has no other test.
