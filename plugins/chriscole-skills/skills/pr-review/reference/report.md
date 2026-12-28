@@ -45,8 +45,8 @@ Everything the user reads, in this shape:
 2. **Nothing tests that a resent order is checked against the main database.** If a later edit breaks this, a buyer can pay twice, and every test still passes. This one blocks the merge.
    ↳ *Fix:* two more cases in the test that already checks this for `UpdateOrder`.
 
-3. **Two test comments describe the old write order.** They tell a developer that the receipt is stored before the payment.
-   ↳ *Fix:* reword both.
+3. **The PR's description doesn't warn about the first sync after the update.** A shop with a long queue can look frozen for a minute, and whoever deploys this isn't told.
+   ↳ *Fix:* one line under the description's risks.
 
 ## 💡 Fix too, if you want
 
@@ -70,7 +70,7 @@ CI is green on [`a1b2c3d`](https://github.com/example/shop/commit/a1b2c3d), and 
 
 **How should I fix 2 and 3?**
 
-- **Fix once** (my pick): one round of fixes, each one proved and reviewed again, then a check of the whole PR. These are only tests and comments, so one round should do.
+- **Fix once** (my pick): one round of fixes, each one proved and reviewed again, then a check of the whole PR. 2 only adds tests, so one round should do. 3 is one line in the PR's description.
 - **Fix until green**: the same, repeated until nothing blocks, up to four rounds.
 
 **Add any of these if you want them:**
@@ -97,7 +97,7 @@ For example: "1a, fix once, push".
 | **Decided for you** | 💡 **Fix too, if you want**, with *Ruled fine* in place of *Fix* |
 | **Worth its own PR** | 📌 **Not caused by this PR** |
 
-**You recommend a Noted fix** when it is small and its fault is likely to be met, or when it only touches tests, comments or docs. One that takes a crash or a database error at the wrong moment goes under **Fix too**, however bad the outcome. Read the code a fix touches before you say how big it is.
+**You recommend a Noted fix** when it is small and its fault is likely to be met, or when it only touches tests, comments, docs or the PR's text. One that takes a crash or a database error at the wrong moment goes under **Fix too**, however bad the outcome. Read the code a fix touches before you say how big it is.
 
 **An entry** is a plain-language title, then what happens, in one to three sentences: who is doing what, what goes wrong, and what they are left with. Entries that aren't caused by this PR get as much as the others. Then one line, starting with ↳, on its own:
 
@@ -139,7 +139,7 @@ Nothing to answer → the user's next step in one sentence, like marking the PR 
 
 Numbers, letters, "fix 5", "issue 6", "branch 6", "fold 6", "overrule 5" and plain words all count.
 
-- **"Fix once" or "fix until green"** covers what is under **Fix now**, and the numbers named with it. An `author-step` there needs its number too, and the question says so.
+- **"Fix once" or "fix until green"** covers everything under **Fix now**, an edit to the PR's text included, and the numbers named with it. Merging the base is the one exception: it takes **merge base** or its number.
 - **"All"** adds the numbers its line gives: every *Fix* under **Fix too**. A *Ruled fine* one is changed only by its number.
 - **A bare yes** takes the fix choice you marked as your pick, and no additions.
 - **"Explain 3"** → print that entry of the details file, whole, and ask again. It closes nothing.

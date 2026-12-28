@@ -1,6 +1,6 @@
 # Taking an author's step
 
-The user named the number of a finding no fixer can cure. Take the action in the main session, and mark
+The user's answer covers a finding no fixer can cure. Take the action in the main session, and mark
 the finding `fixed`. An action that fails leaves its state as it was, with the reason.
 
 **The PR's text** → `gh pr edit`. The tree is unchanged, so nothing is left to prove.

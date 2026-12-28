@@ -217,6 +217,11 @@ sentence. So the report is now one list, grouped by what to do and numbered in t
 evidence moved to a file, and the verdict is worded once, at the end. **Fix once** and **fix until green** are listed there again,
 after an earlier cut had left them as half a sentence. Issues, pushing and the bigger fixes happen only when the answer names them.
 
+The first reports in that shape offered "**2**: add the line to the PR's description" among the options, which read as a
+second option 2 beside finding 2. That finding stood under **Fix now**, and "fix once" didn't cover it, so the user's
+"fix once, push" dropped it. Now a fix choice covers all of **Fix now** except merging the base, and every option goes by a
+word.
+
 ## pr-review: why it looks for somebody else's PR first
 
 Over a week, one author's stack of canvas fixes got over twenty reviews. Then it turned out that five open PRs by two

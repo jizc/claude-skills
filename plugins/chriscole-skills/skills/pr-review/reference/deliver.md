@@ -39,19 +39,21 @@ Step 6c feeds that log to every decider, so the next review leans their way. Whe
 **The question** is report.md's **The ending**. It lists the ways that apply, each on a line of its own with what it does, marks one as your pick, and says why:
 
 - **fix once** — one round of [loop.md](./loop.md): fix test-first, prove, re-review, verify;
-- **fix until green** — the same, round after round, up to the cap. Offer both whenever something under **Fix now** changes code, also when nothing Blocks. Only comments or docs → one question, "Should I fix 2 and 3?", since no loop runs;
+- **fix until green** — the same, round after round, up to the cap. Offer both whenever something under **Fix now** changes code, also when nothing Blocks. Only comments, docs or the PR's text → one question, "Should I fix 2 and 3?", since no loop runs;
 - **post the comment**, on somebody else's PR;
 - **fix once and post a short note** at **Closing**, on somebody else's PR.
 
-Nothing under **Fix now** → leave these out, and ask only what the user wants to add. **The additions** are listed after them, each only when it applies. None happens unless the answer names it:
+Nothing under **Fix now** → leave these out, and ask only what the user wants to add. **The additions** are listed after them, each only when it applies. Each goes by the word below, with the entry's number in its text: a bare number there reads as one more entry. None happens unless the answer names it:
 
-- **all** — the *Fix* entries under **Fix too**, by number;
+- **merge base** — for a merge conflict under **Fix now**, with its number and the base branch's name. Say when the PR can't merge without it, and in a stack what [author-step.md](./author-step.md) says it takes;
+- **all** — the *Fix* entries under **Fix too**, by number. Leave it out when the description is the only one;
+- **description** — writing the PR's description from scratch, when that is an entry under **Fix too**;
 - **issues** — one for each entry under **Not caused by this PR**, in the tracker the repo uses, named in the line. Search it by symptom first. Make them at once, also when fixes run, and link them in the next message. One can be named alone ("issue 6"). A branch for one is made when the answer asks for it, and not offered;
 - **push** — on the user's own branch (**Whose push** below), unless the command already answered it.
 
 A **Step back** entry has a letter for each way that fits: the redesign here, in this PR (loop.md L8, item 3), a smaller scope, or carrying on as it is. The redesign replaces code this PR brought, so here is where it goes, and what a bare pick of it means. When most of what it changes is older than the PR, or lies in another system, offer an issue in place of here. A pick there leaves out of the fix what it would replace.
 
-A number means the same entry through the whole run. A "fix" that reaches into **Worth its own PR** ("fix 1-10") starts with the rest, and asks about those. A pick given up front, alongside the fix choice, counts: those items join the fix batch from the start. So does one from an earlier run's noted log, named by its title. A finding that takes a base merge or an edit to the PR's text (loop.md L1, `author-step`) is left out of both fix choices unless its number comes with the choice: name those in the question.
+A number means the same entry through the whole run. A "fix" that reaches into **Worth its own PR** ("fix 1-10") starts with the rest, and asks about those. A pick given up front, alongside the fix choice, counts: those items join the fix batch from the start. So does one from an earlier run's noted log, named by its title. The question "How should I fix …" names every number under **Fix now** except a merge conflict's. An edit to the PR's text is made as author-step.md says and needs no round, so the fix choice's line says what it is. On somebody else's PR it goes in the comment instead.
 
 Fixes are always committed locally — editing and running checks is reversible on any branch, so where they land is never a reason not to do the work.
 

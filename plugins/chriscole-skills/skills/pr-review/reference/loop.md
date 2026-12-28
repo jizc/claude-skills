@@ -133,7 +133,7 @@ Later steps add `held`, `fixed`, `stuck`, `dropped`, and `candidate`: claimed, w
 
 **An `author-step`** skips L2, spends no attempts, and waits under **Change before merge** with the exact
 action as its **Fix**: merge the base, or the sentence to change. A Noted one that no fixer can cure stays
-`noted`, with its action. The user naming the number is the request to take it: read
+`noted`, with its action. An answer that covers it (report.md **Reading the answer**) is the request to take it: read
 [author-step.md](./author-step.md) and do it now, before L2.
 
 **A `picked` finding never holds up the verdict.** One that is still unfixed when no round follows goes
@@ -557,7 +557,7 @@ answer starts fix only what the answer names:
    more round, however many have run, as L1 says, with its skeptic and re-review. The others are work outside the loop,
    and so is what they would replace. Log the answer (SKILL.md **The PR's logs**).
 4. **Anything else still `open`** — from L2, same ledger: fix once is one more round, fix until green up to three.
-5. **`author-step`** items — take any of the actions, by number, as L1 says. Taking in the base is one more
+5. **`author-step`** items — take the action, as L1 says. Taking in the base is one more
    round, however many have run. Read author-step.md before you offer it: in a stack it takes a force push.
 6. **Noted** items — fix any here. **Worth its own PR** items — an issue, or
    a branch of its own when the user asks for one. Folding one in here is the user's idea, never offered. A
