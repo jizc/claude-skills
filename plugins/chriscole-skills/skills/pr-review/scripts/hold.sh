@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Take a fix's hunks out of the working tree, and put them back. New (untracked) files go too.
 #
-#   hold.sh out  <patch> <files...>   save the files' changes to <patch>, then revert them
+#   hold.sh out  <patch> [files...]   save the files' changes to <patch>, then revert them; no files: all changes
 #   hold.sh drop <files...>           revert the files' changes, keeping nothing
 #   hold.sh in   <patch>              re-apply a saved patch, and check it landed
 #
@@ -12,16 +12,17 @@ mode=${1:?usage: hold.sh out <patch> <files...> | drop <files...> | in <patch>};
 
 take_out() { # $1 = patch path or "" ; rest = files
   local patch=$1; shift
-  local new; new=$(git ls-files --others --exclude-standard -- "$@")
-  [ -n "$new" ] && git add -N -- $new
+  local f new=()   # an array, since a name can hold a space or a letter that git quotes
+  while IFS= read -r -d '' f; do new+=("$f"); done < <(git ls-files -z --others --exclude-standard -- "$@")
+  [ ${#new[@]} -gt 0 ] && git add -N -- "${new[@]}"
   local tmp; tmp=$(mktemp)
   git diff --binary -- "$@" > "$tmp"
   if [ ! -s "$tmp" ]; then
-    [ -n "$new" ] && git rm -q --cached -- $new
+    [ ${#new[@]} -gt 0 ] && git rm -q --cached -- "${new[@]}"
     rm -f "$tmp"; echo "hold: nothing changed in $*"; [ -n "$patch" ] && : > "$patch"; return 0
   fi
   git apply -R "$tmp"
-  [ -n "$new" ] && git rm -q --cached -- $new 2>/dev/null || true
+  [ ${#new[@]} -gt 0 ] && git rm -q --cached -- "${new[@]}" 2>/dev/null || true
   if [ -n "$patch" ]; then mv "$tmp" "$patch"; echo "hold: saved to $patch and reverted:"; else rm -f "$tmp"; echo "hold: reverted:"; fi
   printf '  %s\n' "$@"
 }
