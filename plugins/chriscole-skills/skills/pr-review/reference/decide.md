@@ -50,6 +50,8 @@ A confirmed finding with one obvious fix is not a question. Leave it alone. Neit
 >
 > **Severity:** <SKILL.md's block, whole>
 >
+> **Try the rule:** <only when one rule has to settle several findings, or replace a chain of fixes: "yes. `<start>` is `<sha>`. Build and test with `<commands>`, in a copy outside this working tree." Otherwise leave this out>
+>
 > Return the schema from your instructions and nothing else.
 
 The overrides log lives in the repo's git directory, so it follows the clone and never gets committed:
@@ -71,6 +73,8 @@ cat "$(git rev-parse --git-common-dir)/pr-review-overrides.md" 2>/dev/null
 **Append the `REPRO` of every item in those two sections**, chosen as above, to `<scratch>/pr-<n>-repros.md`, under its `path:line` and title: as you apply it here, and again for each item loop.md's L2b sends there. Append that of each item a decider returned and 7c sends to **Noted** or **Worth its own PR** too, with its decision. A fix the user asks for, by answering or overruling, or by picking or folding in one of these, starts from that file.
 
 **Check the escalations before you accept them.** An escalation whose `ESCALATE` reason does not match the evidence in its own return — no irreversible effect named, no security surface, precedent cited and still "no evidence" — is the decider being cautious, not careful. Send it back once, with the bar quoted. A decision that touches security or something irreversible goes to **Needs your decision** whatever the decider said: those are never decided for the user.
+
+**A rule for several findings comes back tried**: its `CASES` line holds a command, the output at `<start>` and the count. Missing, or "not tried" for a reason that a copy outside the tree would solve → send it back once. Never forbid a build in that prompt; it is the copy that keeps the tree quiet. Still not tried → it stands, and the report says so under **Not checked**.
 
 **Check the decisions too, cheaply.** A `precedent` basis has to cite at least two `path:line` sites that agree. One site is an anecdote: treat the basis as `default`, which is still a decision, and say so. A `CHANGE: none` that leaves a confirmed finding that Blocks, or whose `COST` meets a clause of **Severity**, is not accepted: send it back once with the clause quoted. Unchanged, it goes to **Needs your decision**.
 

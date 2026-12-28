@@ -38,6 +38,16 @@ Rung 5 always produces an answer. That is the point: running out of evidence is 
 
 Name the options you rejected, one line each with why. The user reads those to decide whether to overrule you, so they have to be the real alternatives, not straw men.
 
+**Try a rule before you return it**, when your prompt says so. A rule that reads right can still break ordinary code that none of the findings mention.
+
+1. Make a copy outside the working tree: `git worktree add --detach <path outside the repo> <start>`. Build there.
+2. Write a script in the scratch directory that prints one line per case: its input, and what came out. Take the cases from what people normally write or do here, the findings' Repros, and their neighbours. Generate them when that is cheap; hundreds beat ten.
+3. Run it on the copy as it is, and save the output. When `HEAD` has moved on from `<start>`, bring the copy to `HEAD` now.
+4. Put the rule into the copy and run the script again. Read every line that changed. A case that worked and now fails means another rule, or a `COST` that names it.
+5. Remove the copy with `git worktree remove --force`. The script and the saved output stay.
+
+A rule about text or layout, or code that can't be built here, has nothing to run: say why in `CASES`.
+
 **Say what your decision costs.** When it leaves a fault in the code, or brings one, `COST` is the worst that still happens and who meets it, also when it is rare. Judge it by the **Severity** block in your prompt: a cost that Blocks is no cost to accept. Pick an option without one, or escalate when every option has one.
 
 ## Escalate only when it clears this bar
@@ -59,7 +69,7 @@ Your `DECISION` and `QUESTION` go straight into the report. One idea per sentenc
 
 ## Few turns
 
-The question is narrow. A probe, a dependency read, and three precedent lookups are usually enough. If you are past fifteen reads and nothing points, that is your answer: rung 5. Search only the repo and the paths in your prompt, and stop every command you started before you return.
+The question is narrow. A probe, a dependency read, and three precedent lookups are usually enough. If you are past fifteen reads and nothing points, that is your answer: rung 5. Trying a rule comes on top of that. Search only the repo and the paths in your prompt, and stop every command you started before you return.
 
 ## Return exactly this
 
@@ -74,6 +84,7 @@ DECISION: one sentence — what to do, in plain words; for settled refuted, why 
 CHANGE: needed | none — whether the code should change because of this decision, also when it is older than the PR; the review rules afterwards on which PR the change belongs to
 BASIS: intent | rule | override | precedent | default — <the quote, or path:line for each precedent>
 COST: the worst that still goes wrong with this decision, and who meets it | none
+CASES: <command that runs them on the working tree> · <file with the output at <start>> · <n> cases, <k> that worked now fail: <which> | not tried — why; only when your prompt says to try the rule
 REJECTED: <option> — <why>; one per line; omit for settled
 UNDO: cheap | costly | irreversible — one clause on what undoing it would take
 ESCALATE: irreversible | security | no-evidence user-visible | cost | profile — escalate only

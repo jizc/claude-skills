@@ -9,7 +9,11 @@ round come on top of it:
 
 - one **repair round**: L2 to L6 once more, only for what the loop's own fixes brought (`brought`, L1), when that turns
   up in the last round or in verify. The user should not get a commit back with a new fault in it;
-- one for an **answer that came while a round ran**, for what it names.
+- one for an **answer that came while a round ran**, for what it names. General words, like "fix the small ones too",
+  name the findings the user had been shown by then. Any other that turns up later is `noted`, for the report, unless
+  it is `brought`.
+
+**Every pass that commits a code fix is a round**, a two-line one too: it has a number, a fixer, and all of L2 to L6.
 
 **No round follows** once the cap is reached and none on top of it is due, or once a finding that is not `picked` has
 failed two attempts; for a `picked` one, when it has failed two itself. In the last round, go by that until one on
@@ -149,7 +153,7 @@ back** entry again, with its answer taken out of the found log.
 - its **Fix** names more than one shape, or it is a **Step back** redesign, and it has no **Decided** line;
 - it has no **Decided** line, and its **Fix** lists by hand the cases it covers, or it shares its concept (SKILL.md
   **The PR's logs**) with two or more other `open` findings that have none. Ask one question for the whole group:
-  which one rule would make them all impossible? The answer is the **Decided** line of each;
+  which one rule would make them all impossible? The answer is the **Decided** line of each, with its `CASES`;
 - its **Fix** removes or rewrites an author's line that is not covered. Blame the lines it would change:
   `git blame -s -l <PR base>..HEAD -L <line>,+<count> -- <file>`. The options are "keep the author's line"
   and the fix. When the fix stands, quote those lines in its **Decided** line, which covers them. A choice
@@ -183,6 +187,7 @@ overlapped: run that group's fixer again in this tree.
 > - **Repro** — <copied>
 > - **Fix** — <copied>
 > - **Decided** — <copied, when the finding has one>
+> - **Cases** — <the decider's `CASES` line, when it has one>
 >
 > <next finding in the group…>
 >
@@ -231,12 +236,14 @@ failing check line.
   report.
 - `fixed`, with a test but no `RED` line → `failed`: "the test was never seen to fail".
 
-Then two more fields of a `fixed` one:
+Then three more fields of a `fixed` one:
 
 - **`REVERSES`** lists a line that is not covered → held.
 - **`COUNTERPART: not checked`** on a fix that crosses a boundary → `failed`, "the other system's handling
   was not read", when the review had a counterpart. When it had none, carry `counterpart unchecked` into
   the ledger and the report.
+- **`CASES`** lists one that worked at `<start>` and now fails → `failed`, with the case as the reason, unless the
+  **Decided** line's cost names it. No cases were run on a rule that has them → `failed` too.
 
 **Take every `failed` fix out before L3**, whichever rule failed it.
 
@@ -341,6 +348,7 @@ is back.
 >
 > **Lines this PR wrote that the change removes or rewrites:** <the author's-lines check above, each with what it said and, when covered, what covers it: "the finding's own line", "named in Decided", "replaced by the redesign", or "carrier edit" — or "none">
 > **Decided:** <the finding's Decided line, copied — or "none">
+> **Cases:** <the decider's `CASES` line, and what the fixer's run changed. Try ordinary code that they leave out. For "not tried", trying the rule is the first thing to do. Omit when there are none>
 > **Stated intent and Decisions in the code:** <the review's blocks for these files>
 > **Counterpart:** `<path>`, version `<branch or tag>`; the fixer cited `<COUNTERPART>`. Omit when the review had none.
 >
@@ -475,7 +483,8 @@ together — no regression.` or what failed.
 ### L8. Report, then deliver
 
 Step 7d's report **for the whole PR as it now stands**: `<fixed-point>` → `HEAD` in the facts row. After
-fixes, also `🔁 <k> rounds · <n> fixed in <c> commits` and `🔬 verify **passed** at <sha>`. Its sections, where the loop adds to them:
+fixes, also `🔁 <k> rounds · <n> fixed, <b> of them from the loop's own fixes · <c> commits · +<a> −<d> lines`, with every
+round counted, those on top of the cap too, and the lines from `git diff --shortstat <start>..HEAD`, and `🔬 verify **passed** at <sha>`. Its sections, where the loop adds to them:
 
 - **🔧 Fixed by the loop · <n>** — new: one bullet per fixed finding, its plain-language title, then:
   - `↳ <commit short sha> · <the fixer's CHANGE sentence>`

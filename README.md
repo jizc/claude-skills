@@ -191,6 +191,20 @@ One of them offered a redesign of the PR's own code only "as work of its own". T
 branch they didn't want, with a commit that no other agent had checked: "I can't manage so many branches". So a redesign
 now goes in the PR, as a round of the loop, and a new branch is made only for an older bug, when the answer picks it.
 
+The longest loop so far ran for 3 hours and 20 minutes on a PR of 1,200 lines, and ended in an Approve with green CI. Of its
+36 fixes, 17 repaired what its own fixes had broken or left half done:
+
+- **A rule decided by reading.** One rule had to settle five findings, and the decider had been told not to build. The rule broke
+  ordinary methods, and so did its repair. The third was compiled and run on about 2,000 methods before it was chosen, and
+  it held with small repairs. So a rule for several findings is now tried on ordinary cases first.
+- **Compared too late.** From the second round, fixers ran the same cases on the old build and the new one, which is what
+  told new faults from old. The cases now come with the rule, so the first fixer runs them too.
+- **"Fix the small leftovers too"** meant five findings that the user had seen. The loop took it to cover later ones as well.
+  That round broke something new, and needed another. General words now cover only what had been shown.
+- **A report that hid the work.** It said 6 rounds where 8 passes had committed, and nothing about the 631 lines added. The
+  report now gives both.
+- **108 messages**, many of them one per agent. A message now needs news.
+
 ## pr-review: why it looks for somebody else's PR first
 
 Over a week, one author's stack of canvas fixes got over twenty reviews. Then it turned out that five open PRs by two
