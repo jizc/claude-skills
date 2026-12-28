@@ -204,6 +204,11 @@ The longest loop so far ran for 3 hours and 20 minutes on a PR of 1,200 lines, a
 - **A report that hid the work.** It said 6 rounds where 8 passes had committed, and nothing about the 631 lines added. The
   report now gives both.
 - **108 messages**, many of them one per agent. A message now needs news.
+- **A redesign that didn't fit.** The report asked whether to parse each suggestion and drop those that fail. That could not have
+  caught 12 of the 23 findings it was built on, it broke ordinary cases, and a decision in round 1 had rejected it. So a
+  **Step back** redesign is now checked against each finding, looked up among the rejected options, and tried. Three
+  stricter rules were left out, since each would probably have hidden an earlier entry that the user picked: restarting the
+  count when a decider redesigns, dropping an entry the report advises against, and not counting faults the loop brought.
 
 ## pr-review: why it looks for somebody else's PR first
 
