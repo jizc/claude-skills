@@ -4,7 +4,7 @@ When what blocks is small, a comment is ceremony wrapped around work we could ju
 
 **Invoked as `/pr-review loop`** → preflight already asked. Ask nothing here. Go straight to [loop.md](./loop.md) L0, and come back to **Closing** below from its L8.
 
-**Without `loop`** → nothing is fixed before the user has picked it from the report. `small bugs` in the command puts the Noted bugs under **Fix now** in the report, with **fix until green** as your pick.
+**Without `loop`** → nothing is fixed before the user has picked it from the report. `small bugs` in the command puts the Noted bugs and missing tests under **Fix now** in the report, with **fix until green** as your pick.
 
 **Whose branch it is does not enter this decision.** Not the author, not the remote, not whether we can push. Ask only, of the findings under **Change before merge**:
 

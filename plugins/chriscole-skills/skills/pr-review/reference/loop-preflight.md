@@ -22,10 +22,10 @@ agent, and asks everything the loop will need **once, together**, so it can run 
   commits are never in question. A yes is the go-ahead: Closing pushes without asking
   again. On someone else's branch, don't ask here — Closing asks once, after verify, when the
   answer means something. Never push mid-loop;
-- **update the PR's description when done?** — only on the user's own PR, and only after the push. A yes covers what
-  deliver.md **Closing** says;
-- **fix the bugs this PR introduced, also when they are only Noted?** A yes covers what the first review finds: what
-  later rounds turn up is listed, unless a fix broke it.
+- **update the PR's description when done?** — only on the user's own PR. A yes covers what deliver.md **Closing** says,
+  after the push, and correcting what the review finds wrong in the PR's text, as loop.md L1 says;
+- **fix the bugs this PR introduced, also when they are only Noted, and add the tests it lacks?** A yes
+  covers what the first review finds: what later rounds turn up is listed, unless a fix broke it.
 
 **Ask at once.** The user has just pressed enter and is still there. One batch of commands is all it takes: the
 profile lookup (SKILL.md step 0), `gh pr view` with `mergeable`, `git status`, the names of the changed files, and
@@ -46,8 +46,8 @@ nothing else, as your message text and not in a question box:
 Reply **y** for all, **n** for none, or the numbers you want: **1 3**
 
 1. **Push when done** to `<branch>`, once verify passes. Otherwise the fixes stay local.
-2. **Bring the PR's description in line** after that, where the fixes changed what it says.
-3. **Fix small bugs too**, the ones this PR introduced. Otherwise the report lists them.
+2. **Keep the PR's description right**: correct what the review finds wrong in it, and what the fixes change.
+3. **Fix small bugs and missing tests too**, the ones this PR introduced. Otherwise the report lists them.
 4. **Live check**: <what it tries, and what it runs on>.
 
 No answer in 3 minutes: I go on with none of them. Next time, `loop <n> yes` skips this.

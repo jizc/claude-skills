@@ -126,15 +126,18 @@ is not `brought`. The loop repairs what it broke: a `brought` finding that is on
   picked and the older ones they folded in: those go in as `open`, marked `picked`. An older one that an earlier run
   listed is looked up again first, as SKILL.md 7c says. With a yes to preflight's question about Noted bugs, so does
   every `noted` finding from the first review that has not failed two attempts, where something goes wrong for whoever
-  uses the product that didn't, or clearly less, at the `<PR base>`. One that is only a missing test, clumsy wording or
-  a broken rule waits for a pick by number, and so does one that a later step turns up, unless it is `brought`.
+  uses the product that didn't, or clearly less, at the `<PR base>`, or where a test is missing or weak and the repo has
+  a harness that can run it. One that is only clumsy wording or a broken rule waits for a pick by number, and so does
+  one that a later step turns up, unless it is `brought`.
 
 Later steps add `held`, `fixed`, `stuck`, `dropped`, and `candidate`: claimed, with no skeptic's verdict yet.
 
 **An `author-step`** skips L2, spends no attempts, and waits under **Change before merge** with the exact
 action as its **Fix**: merge the base, or the sentence to change. A Noted one that no fixer can cure stays
 `noted`, with its action. An answer that covers it (report.md **Reading the answer**) is the request to take it: read
-[author-step.md](./author-step.md) and do it now, before L2.
+[author-step.md](./author-step.md) and do it now, before L2. On the user's own PR, a yes to preflight's question
+about its description is such an answer for every finding about the PR's text, also a Noted one: correct the sentence
+now, whether or not anything gets pushed. Writing the whole description from scratch still waits for a pick.
 
 **A `picked` finding never holds up the verdict.** One that is still unfixed when no round follows goes
 back to `noted` or `adjacent` with the reason, and its fix comes out, **own hunks only**. So does the fix of one that

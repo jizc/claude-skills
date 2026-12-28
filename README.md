@@ -222,6 +222,12 @@ second option 2 beside finding 2. That finding stood under **Fix now**, and "fix
 "fix once, push" dropped it. Now a fix choice covers all of **Fix now** except merging the base, and every option goes by a
 word.
 
+Two more loops were started with `yes` and still asked. One found only that the PR's description named a stack that was gone,
+and waited 38 minutes for a yes to removing three words. The other left out two missing tests, though the report recommends
+such fixes, and the user picked both, as in the loop before. So under `loop` a yes now covers mistakes in the PR's text and
+missing tests from the first review. A description is still rewritten from scratch only on a pick, since that replaces the
+author's whole text.
+
 ## pr-review: why it looks for somebody else's PR first
 
 Over a week, one author's stack of canvas fixes got over twenty reviews. Then it turned out that five open PRs by two
