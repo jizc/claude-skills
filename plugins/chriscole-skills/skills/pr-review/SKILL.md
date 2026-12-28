@@ -118,6 +118,10 @@ calls, write only progress that nobody has to act on.
 few words: "7 of 12 back". Write more when a step asks for a message, a finding that Blocks is confirmed, the push is
 held, or the plan changes. Everything else waits for the report.
 
+**Whatever names a GitHub or Linear thing links to it**: a PR, an issue, a commit, a CI run, a ticket. It goes for
+progress messages, the report, comments and descriptions: `[#73](<url>)`, with the URL that `gh` or the tracker gave. A
+commit that isn't pushed stays plain, since its link would lead nowhere.
+
 Batch your own commands wherever one does not need the last one's answer — every `gh` call in step 1, every grep in step 4, is independent. Agents do not batch, whatever their prompt says; parallelism comes only from spawning more of them.
 
 ### 0. Load the repo's review profile
@@ -170,7 +174,7 @@ A pass that fires produces one of three things:
 
 **A pass the profile marks `ask-first` is a question to the user, before it runs.** Say what it
 would do, what it would cost, and what it would tell you that the diff alone cannot. Then end the turn and wait.
-If the user declines, that goes under **Not checked** in the report (report.md, **Where it stands**). Under `/pr-review loop`, the loop's preflight already asked it, and the live-check
+If the user declines, that goes under **Not checked** in the report (report.md, **The ending**). Under `/pr-review loop`, the loop's preflight already asked it, and the live-check
 ask below: use those answers and ask nothing here.
 
 **A pass that stands the app up and uses it — a live check — runs in `pr-review-live-checker`,
@@ -238,7 +242,7 @@ An **overlap** is another PR, or a ticket somebody is working on, that does part
 ```
 ## ⚠️ Somebody is already on part of this
 
-- **#<n>** · <author>, <draft | ready>, opened <date> · <ticket> — <what both do>
+- **[#<n>](<url>)** · <author>, <draft | ready>, opened <date> · <ticket> — <what both do>
 
 **Only this PR:** <what none of them does>
 
@@ -500,7 +504,7 @@ Where a skeptic returns a `CORRECTION`, take it: it read the code more closely t
 
 Findings the finder marked `adjacent` go through a skeptic like any other — a wrong claim about old code is still a wrong claim, and the user is going to decide what to do about it. Their marking changes where they are reported, not whether they are checked.
 
-Verify every candidate proposed as Blocks, and every Noted one when the user wants those fixed. Otherwise add Noted ones, the highest consequence first, up to about 12 candidates in all, and **say in the report which ones went unverified**, under **Not checked** (report.md, **Where it stands**). A silent cap reads as coverage you did not have, and this is the one piece of method the reader has to see.
+Verify every candidate proposed as Blocks, and every Noted one when the user wants those fixed. Otherwise add Noted ones, the highest consequence first, up to about 12 candidates in all, and **say in the report which ones went unverified**, under **Not checked** (report.md, **The ending**). A silent cap reads as coverage you did not have, and this is the one piece of method the reader has to see.
 
 ### 6b. Try the findings in the app
 
@@ -579,14 +583,11 @@ Adjacent findings do not move the verdict — a PR that sits next to an older bu
 
 #### 7d. Write it
 
-**The report answers one question: can this merge?** A title saying what the PR does, then the
-answer, then only what someone has to act on.
-
 **First write the logs** ([The PR's logs](#the-prs-logs)): what was refuted, or dropped by 6b, 7a or 7b, in the refuted
-log, and this run in the found log with each finding's concept. The report's **Step back** section is counted from it.
+log, and this run in the found log with each finding's concept. The report's **Step back** entries are counted from it.
 
 Read [reference/report.md](./reference/report.md) now, before writing a word of it, and follow it
-whole — how to write for a tired reader, the template, and the rules for its shape.
+whole: how to write for a tired reader, the shape of the report, and the details file behind it.
 
 **Write the discarded half to a file, and say where it is in one line at the end.** A refutation deletes a finding permanently, and it is the one judgement in the review nobody can see afterwards — so it has to survive somewhere, just not in front of the reader:
 
@@ -594,15 +595,14 @@ whole — how to write for a tired reader, the template, and the rules for its s
 <scratch>/pr-<n>-discarded.md
 ```
 
-One line each: the claim, and the sentence that killed it. Refuted claims, findings dropped at 7a because nobody meets them — with the blank you could not fill — findings dropped as declared intent, Noted findings already in the thread, findings step 6c settled as refuted — with the evidence — and the options every decision rejected, and the finders' dropped-observation counts. The footer line in the template is the only mention it gets in the report.
+One line each: the claim, and the sentence that killed it. Refuted claims, findings dropped at 7a because nobody meets them — with the blank you could not fill — findings dropped as declared intent, Noted findings already in the thread, findings step 6c settled as refuted — with the evidence — and the options every decision rejected, and the finders' dropped-observation counts. The last line of the details file is the only mention it gets.
 
 **Print the report, whole, as your own message text — before any question.** Read step 8's deliver.md first: the report and
-its question are one message, with one **Where it stands** block at the end. A host may offer a
+its question are one message, and its 👉 section asks. A host may offer a
 question box, buttons or a closing summary (Claude Desktop's wrap-up, `AskUserQuestion`). Those
-end the turn and hold a few hundred characters: a finding squeezed into one loses its `Repro`, and
-the user sees a "fix it" button for a bug they cannot picture. The report goes out first, every
-finding with all its labelled bullets. A box or a button afterwards carries only step 8's decision,
-never a finding.
+end the turn and hold a few hundred characters, so the user sees a "fix it" button for a bug they
+cannot picture. The report goes out first, with every entry whole. A box or a button afterwards
+carries only step 8's decision, never a finding.
 
 **Under `/pr-review loop`, print nothing here.** Loop.md L1 starts with a short form of this report, and L8 prints the
 full one for the PR as it ends.

@@ -64,8 +64,8 @@ cat "$(git rev-parse --git-common-dir)/pr-review-overrides.md" 2>/dev/null
 
 - **settled confirmed** → a finding like any other, with the decider's `REPRO`. It goes through 7a to 7c.
 - **settled refuted** → dropped, into the discarded file with the evidence, and into the refuted log with its `DECISION` as the reason. An extra pass's question goes to **Decided for you** instead, without the *instead of*: the repo asked for an answer.
-- **decided, `CHANGE: needed`** → rule on 7c first: a finding at its own level when this PR owns it, **Worth its own PR** when it does not, carrying the decision either way. A Change-before-merge finding gets a **Decided** bullet in the report. Its `REPRO` is the skeptic's when it has one, otherwise the decider's.
-- **decided, `CHANGE: none`** → the report's **Decided for you** section, so the user can see what was ruled fine and why, with the decider's `COST`: what still goes wrong. A change it asks for in the PR's text is a finding of its own.
+- **decided, `CHANGE: needed`** → rule on 7c first: a finding at its own level when this PR owns it, **Worth its own PR** when it does not, carrying the decision either way. A Change-before-merge finding gets a **Decided** bullet in the details file. Its `REPRO` is the skeptic's when it has one, otherwise the decider's.
+- **decided, `CHANGE: none`** → **Decided for you**, so the user can see what was ruled fine and why, with the decider's `COST`: what still goes wrong. A change it asks for in the PR's text is a finding of its own.
 - **escalate** → **Needs your decision**, with the decider's `QUESTION` and the bar it cleared.
 
 **Rule on 7c for each question that lands in Decided for you or Needs your decision too**, as if the answer were that the code has to change. Mark one this PR does not own `not this PR's`, in the report and in its repros entry below: [deliver.md](./deliver.md) says where a change to it goes. Items from loop.md's L2b skip this; they are this PR's, or already folded in.

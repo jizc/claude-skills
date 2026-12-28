@@ -1,6 +1,6 @@
 # Step 7d: write the report
 
-**The report answers one question: can this merge?** A title saying what the PR does, then the answer, then only what someone has to act on or may want to. A reader who does everything under **Change before merge** has a mergeable PR, and nothing in the report exists that they cannot act on.
+**The report answers two questions: can this merge, and what should I do now?** It is one message with one numbered list, grouped by what you recommend and numbered in the order to act. The evidence goes in a **details file**, and each thing is said once.
 
 ##### Write it so a tired person understands it
 
@@ -26,156 +26,158 @@ The author is reading this at the end of their day, on a phone, on a change they
 
 **The test before you post:** read the effect sentence to somebody who has never seen this code. If they cannot tell you whether it matters, it is still written for the compiler. Rewrite it.
 
-**Layout is part of the answer.** A reviewer scans before they read, so the shape has to survive a three-second glance: verdict, then the facts row, then numbered work. Emoji mark sections and statuses, nothing else — never inside a sentence, never on a bullet, never more than one per heading. They help the eye find a section. They are not decoration.
+**Write the details file first**, then print the report from it.
+
+## The report
+
+Everything the user reads, in this shape:
 
 ```
-# <what this PR does — one plain-language sentence, no more than fifteen words>
+🛑 ***Orders made offline are sent once the shop is back online***
 
-<one sentence more, only when the title alone leaves the reader guessing what it is for>
+## 🤔 Your call
 
-## ✅ Approve — <one sentence saying why>
+1. **An order from two tabs can be stored twice.** A buyer with two tabs open comes back online, and both tabs send the same order. Nothing in the repo says which one should win.
+   ↳ **1a** keep the first · **1b** keep the last · *I'd take 1a:* online orders work that way.
+
+## 🛠️ Fix now
+
+2. **Nothing tests that a resent order is checked against the main database.** If a later edit breaks this, a buyer can pay twice, and every test still passes. This one blocks the merge.
+   ↳ *Fix:* two more cases in the test that already checks this for `UpdateOrder`.
+
+3. **Two test comments describe the old write order.** They tell a developer that the receipt is stored before the payment.
+   ↳ *Fix:* reword both.
+
+## 💡 Fix too, if you want
+
+4. **A stored order can be reported as failed.** If the database fails right after the write, the buyer sees "Order failed" for an order that went through, and may order again.
+   ↳ *Fix:* retry the confirmation. This is the biggest one: it changes how results are handled, and needs a test.
+
+5. **Coupons are not checked again when the order is sent.** A buyer who comes back online after a week still gets last week's discount.
+   ↳ *Ruled fine:* the terms promise the price from when the order was made. Say "overrule 5" to change it.
+
+## 📌 Not caused by this PR
+
+These bugs were there before, and the PR works without fixing them.
+
+6. **Undoing a removal right away can lose the item.** A buyer removes an item from the cart and undoes it while the page is still saving. The cart looks right, but the item is gone after a reload. [#73](https://github.com/example/shop/issues/73) is related, but doesn't cover this.
+
+## 👉 Request changes, because of 2
+
+CI is green on [`a1b2c3d`](https://github.com/example/shop/commit/a1b2c3d), and I changed nothing. 4 and 6 come from reading the code, not from a run. Details: `<scratch>/pr-12-report.md`
+
+**1 needs your answer:** 1a or 1b?
+
+**How should I fix 2 and 3?**
+
+- **Fix once** (my pick): one round of fixes, each one proved and reviewed again, then a check of the whole PR. These are only tests and comments, so one round should do.
+- **Fix until green**: the same, repeated until nothing blocks, up to four rounds.
+
+**Add any of these if you want them:**
+
+- **all**: fix 4 too
+- **issues**: make a GitHub issue for 6
+- **push**: push the fixes when the checks pass, and bring the PR's description in line
+
+For example: "1a, fix once, push".
+```
+
+**The title** is what the PR does, in the author's terms, at most fifteen words. In front of it stands ✅ for **Approve** or 🛑 for **Request changes**. It is bold italic text and not a heading: a terminal would style the emoji along with a heading.
+
+**Approve** when nothing Blocks, and no question about this PR's own code would Block if the answer went the wrong way. However long the other lists are, they don't hold it back.
+
+**Where each ruling goes.** The other files name findings by their ruling. The report shows them in these groups, in this order, and leaves out an empty group:
+
+| Ruling | Group |
+|---|---|
+| **Needs your decision**, a `stuck` finding, **Step back**, a fix that broke something (loop.md L8, item 2) | 🤔 **Your call** |
+| **Change before merge** (it Blocks), an `author-step` | 🛠️ **Fix now**, before the others, ending with "This one blocks the merge." |
+| **Noted**, and you recommend the fix | 🛠️ **Fix now** |
+| **Noted**, any other; rewriting the PR's description (deliver.md **Closing**; its *Fix* says that it happens after the push) | 💡 **Fix too, if you want** |
+| **Decided for you** | 💡 **Fix too, if you want**, with *Ruled fine* in place of *Fix* |
+| **Worth its own PR** | 📌 **Not caused by this PR** |
+
+**You recommend a Noted fix** when it is small and its fault is likely to be met, or when it only touches tests, comments or docs. One that takes a crash or a database error at the wrong moment goes under **Fix too**, however bad the outcome. Read the code a fix touches before you say how big it is.
+
+**An entry** is a plain-language title, then what happens, in one to three sentences: who is doing what, what goes wrong, and what they are left with. Entries that aren't caused by this PR get as much as the others. Then one line, starting with ↳, on its own:
+
+- *Fix:* one sentence, and what makes it big when it is more than a few lines. A **Decided** choice with a real alternative is said here: "reject it, as the import does, instead of a default". Its `COST`, when it has one, is said here too.
+- *Ruled fine:* the reason, and the worst that still goes wrong when the first sentences don't say it.
+- the lettered options of a **Your call** entry, and which you would take and why, when the evidence leans one way. An item marked `not this PR's` says that a change goes in a PR of its own.
+
+Paths, causes, repros and evidence stay in the details file.
+
+**The numbers run through all the groups**, so "fix 5" means one thing. A letter belongs to its number.
+
+**Step back** lists each concept in the found log (SKILL.md **The PR's logs**) with findings from three runs or more, this run included, whatever their level, counting only runs after the one that holds its last answer: at most three, the ones with the most findings. A round of the loop that added a finding counts as a run. It also lists a cause in another system that this PR works around, once a finding or a decision rests on it: the *ask* is then whether to fix it there, once per PR. An unanswered **overlap** (SKILL.md step 1) goes first: the entry gives its link, author, state and opening date and what both PRs do, and the *ask* is whether to stop, trim this PR, or go on. The entry's sentences say what keeps going wrong, how many findings over how many runs. The *ask*, its options line, is the one redesign that would have made those findings impossible: **a** here, in this PR · **b** carry on as it is. A redesign, a smaller scope, a fix in the other system or carrying on is the user's choice, and the entry never moves the verdict. The user tends to follow an entry, so a concept earns one only when its *ask* passes both checks:
+1. **It covers the findings.** Go through every line the log has under the concept, except those marked `stays`, and mark whether the redesign would have prevented it. Some are left over → the concept is too wide: split it, rename its lines in the log, and count each part again from the start. The entry's count is the lines it covers.
+2. **It is new, and it works.** Look it up among the options that this run's decisions rejected (the discarded file). A rejected one comes back only with something the decision didn't know, and the entry says what. Then try it on a few ordinary cases that work today, with the build you have or a short script. One breaks → another redesign. Trying it takes building the redesign itself → the *ask* ends with "not tried".
+
+No redesign passes → no entry. One that passes is listed also when you would carry on.
+
+**The emojis are the ones shown**, one per heading, and 🛑 and ✅ only on the title. The profile says no emoji → leave them out, and put "Approve:" or "Request changes:" before the title.
+
+**No tables in the report**: a terminal wraps them into rubble. No counts of what was dropped, no refuted claims, no account of the method.
+
+## The ending
+
+**The 👉 section is where the user starts reading**, so somebody who reads nothing else knows the verdict, what this run did, what it didn't check, and how to answer. It has, in this order:
+
+1. **The verdict, in the heading**: "Request changes, because of 2", "Approve: the PR can merge as it is", or "Approve, once the fixes are pushed".
+2. **One short paragraph**, or two when there is much to say: CI or the machine checks, at which commit. What this run changed: fixes, commits, pushed or not and why, the PR's description, a comment; or "I changed nothing". Then whatever makes the verdict weaker than it sounds: a check that failed or didn't run, a check that ran before the last change, an outcome nobody traced, a finding without a skeptic, a counterpart nobody read. The other files call this **Not checked**. Last, the path of the details file.
+3. **After fix rounds**, one line before that path: `<n>` fixed in `<k>` rounds, `<b>` of them faults from the loop's own fixes (leave out a 0), `+<a> −<d>` lines. A fix without a test that should have one, or one that rewrote an author's line, is named here with a few words.
+4. **The questions**: the **Your call** numbers that need an answer, then how to fix what is under **Fix now**, then what can be added. deliver.md says which ways and additions apply. Leave out what doesn't, and give the example only when there is more than one thing to answer.
+
+Nothing to answer → the user's next step in one sentence, like marking the PR ready. Work still running → what it is, and that nothing is needed from the user.
+
+**Later messages in the same run** don't repeat the report:
+
+- **After an answer**, a fix round included → what it asked for and how that went, with links to issues it made. Before it, the title and the groups again with only what is open now. An entry keeps its number and takes one line, clear on its own. A new one takes the next free number, and is written whole. The answer can also close an entry it doesn't mention (**Reading the answer**).
+- **No answer since the last message**, like the end of CI → no groups. One sentence says that the questions above still stand, or, with none open, what the user's next step is.
+
+## Reading the answer
+
+Numbers, letters, "fix 5", "issue 6", "branch 6", "fold 6", "overrule 5" and plain words all count.
+
+- **"Fix once" or "fix until green"** covers what is under **Fix now**, and the numbers named with it. An `author-step` there needs its number too, and the question says so.
+- **"All"** adds the numbers its line gives: every *Fix* under **Fix too**. A *Ruled fine* one is changed only by its number.
+- **A bare yes** takes the fix choice you marked as your pick, and no additions.
+- **"Explain 3"** → print that entry of the details file, whole, and ask again. It closes nothing.
+- **Can't tell which they mean** → ask.
+- **An answer that comes while a round runs** gets the round after it (loop.md L6).
+
+What the answer closes:
+
+- **Turned down, by number or by a plain no** → noted in the ledger, and later reports and questions in this run leave it out. For a **Step back** entry it means carry on.
+- **Shown in the message they answer, and not mentioned** → the same, except a **Your call** entry. Nothing is done about it: no fix, no issue, no push. Its line in the noted log keeps later runs from listing it again. Only **push** is offered again, as long as commits that passed verify are not pushed and nothing is marked `brought`.
+- **A Your call entry**, and a fix that broke something (loop.md L8, item 2), close only on an answer that names them. A plain no, a bare yes and silence leave them open, except that a plain no closes a **Step back** entry.
+
+## The details file
+
+`<scratch>/pr-<n>-report.md`, for "explain 3", for a comment on the PR, and for whoever wants the evidence:
+
+```
+# <the title>
 
 `<fixed-point>` → `HEAD` · **<N>** commits · **<F>** files
-🔨 build **passed** · 🧪 tests **passed** · 📐 tripwires **clear** · 🖥️ live check **passed** (<mode>) · 🔌 counterpart **read** (<name>@<version>) · 🎯 worst outcomes **<t> of <n> traced** · 🔬 verify **passed** at <sha> (V1 V2 V3)
+build **passed** · tests **passed** · tripwires **clear** · live check **passed** (<mode>) · counterpart **read** (<name>@<version>) · worst outcomes **<t> of <n> traced** · verify **passed** at <sha> (V1 V2 V3)
 
----
+## <number>. <title>
 
-## 🛠️ Change before merge · <n>
+`path:line` · <blocks: the Severity clause it meets | noted> · <new here | there before this PR>
 
-### 1. <plain-language title — what goes wrong, not what the code does>
+- **What happens**: <as in the report>
+- **Why**: <the mechanism, one sentence: this is where the code words go>
+- **Repro**: <the finding's `REPRO`, copied>
+- **Fix**: <one sentence>
+- **Decided**: <the choice made> · *basis:* <the evidence> · *instead of* <the rejected option> · *still goes wrong:* <COST>
+- **PR says**: "<the declaring sentence>": <why it still stands>
 
-`path:line` · blocks: <the Severity clause it meets> · <breaks a house rule | not what the PR says it does> · <new here | older than the branch>
-
-- **What happens** — <who is doing what, and what they see — one sentence, no code words>
-- **Why** — <the mechanism, one sentence — this is where the code words go>
-- **Repro** — <the finding's `REPRO`, copied: the state and steps that set it off>
-- **Fix** — <one sentence>
-- **Decided** — <the choice made, plain words> ↳ *basis:* <the evidence, short> · *instead of* <the rejected option>
-- **PR says** — "<the declaring sentence>" — <why it still stands>
-
-### 2. <title>
-
-…
-
----
-
-## 🔭 Step back · <n>
-
-One change of design would prevent what these entries describe. None of them holds up the merge.
-
-- **<k>. <concept, plain words>** · runs <list> · <count> findings
-  ↳ *so far:* <two or three of their titles>
-  ↳ *ask:* <"Should …?": the redesign that would make this kind of fault impossible> **<k>a** here, in this PR · **<k>b** carry on as it is
-
----
-
-## ⚖️ Decided for you · <n>
-
-Ruled fine as it is. Reply with the number to overrule one.
-
-- **<k>. <title, a few words>** · `path:line` · <not this PR's> — <the decision, in plain words>
-  ↳ *basis:* <the evidence, short> · *instead of* <the rejected option>
-  ↳ *still goes wrong:* <the worst of it, and who meets it>
-
----
-
-## 🤔 Needs your decision · <n>
-
-Only you can make these calls.
-
-- **<k>. <title, a few words>** · `path:line` · <not this PR's> — <the question, in plain words> **<k>a** <one option> · **<k>b** <another>
-  ↳ *because* <irreversible | security | no evidence either way | every option leaves something that blocks | the profile says ask>
-
----
-
-## 📝 Noted · <n>
-
-None of it holds up the merge. Reply with a number to have it fixed.
-
-- **<k>. <title, a few words>** · `path:line` — <what happens, plain words>
-  ↳ *fix:* <one sentence> · <what it adds to the PR, when that is more than a few lines>
-
----
-
-## 📌 Worth its own PR · <n>
-
-Pre-existing, and this change works without them. None of it blocks the merge. Reply with a number and **a** for a branch of its own, or **b** for an issue.
-
-- **<k>. <title, a few words>** · `path:line` — <what happens, plain words> — <who sees it, and when>
-  ↳ *present since* <before this branch | commit>
-
----
-
-🗂️ Discarded reasoning: `<path>` · noted by earlier runs: <n>, in `<the noted log's path>` · turned down in this run: <n>
+Discarded reasoning: `<path>` · noted by earlier runs: <n>, in `<the noted log's path>` · turned down in this run: <n>
 ```
 
-Rules for the shape:
+- **An entry for every number in the report.** `Decided` only when step 6c chose; `PR says` only when the PR declared the behaviour. A **Your call** entry adds why it was escalated. A **Step back** entry adds its runs, its count and two or three of the titles.
+- **The facts row** is the second line, with only the checks that ran. Write `tests **not run**` or `tripwires **not checked**` rather than leaving either out. `counterpart` appears only when step 4b had one: **read** when the verdicts that turn on it cite its source, **not read** when any of them rest on a mock or mirror. `worst outcomes` appears only when the backwards finder ran; outcomes the PR's own words leave open are counted apart: `**4 of 5 traced**, 1 left open by the PR`. A live check that tried findings adds how many it reproduced. `verify` appears only when code was fixed: **passed** at the SHA it ran on, or **failed** with what broke. An Approve that follows a fix without it is not an Approve, unless the fix only changed comments or docs. Anything here that failed, didn't run, wasn't read or wasn't traced is said in the ending too.
+- **The count of noted ones** is the entries step 3 read that are still in the log. Leave out a count that is 0.
 
-- **The H1 is the intent brief's Goal**, in the author's terms, so a reader who has not opened the branch knows what they are asked to merge. Not a file list, a findings summary, or the description pasted back. Always a heading, never a blockquote, approve or not.
-- **The verdict H2 sits directly under it and carries its own reason** after an em dash: `## ✅ Approve — …` or `## 🛑 Request changes — …`.
-- **The facts row is two lines, never a paragraph.** Range and counts on the first, machine results on the second, separated by `·`. Include only the checks that ran — drop `🖥️ live check` when there was none, add the findings tally to it when step 6b ran (`🖥️ live check **passed** (staging), 2 of 3 findings reproduced`), and write `🧪 tests **not run**` or `📐 tripwires **not checked**` rather than leaving either out. `🔌 counterpart` appears only when step 4b had one: **read** when the verdicts that turn on it cite its source, **not read** when any of them rest on a mock or mirror instead — an Approve must not hide that. `🎯 worst outcomes` appears only when the backwards finder ran; when it traced fewer than all of them, **Not checked** names the rest. Outcomes the PR's own words leave open are counted apart: `**4 of 5 traced**, 1 left open by the PR`. `🔬 verify` appears only when code was fixed (the loop's verify): **passed** at the SHA it ran on, with the checks that ran, or **failed** with what broke — and an Approve that follows a fix without it is not an Approve, unless the fix only changed comments or docs. Mark a failure with ❌ and keep the same line.
-- **Findings are H3 and numbered**, so `#2` is a thing a person can say in a reply.
-- **No tables anywhere in the report.** Most of this is read in a terminal, where a markdown table wraps into rubble at the first long sentence. Labelled bullets say the same thing and survive any width.
-- **The labelled bullets are the finding**, exactly as the template shows: `What happens`, `Why`, `Repro`, `Fix` always; `Repro` is the finding's `REPRO`, copied. `Decided` only when step 6c chose among real alternatives; `PR says` only when the PR declared the behaviour. No other labels, nothing outside the bullets.
-- **Step back** lists each concept in the found log (SKILL.md **The PR's logs**) with findings from three runs or more, this run included, whatever their level, counting only runs after the one that holds its last answer: at most three, the ones with the most findings. A round of the loop that added a finding counts as a run. It also lists a cause in another system that this PR works around, once a finding or a decision rests on it: the *ask* is then whether to fix it there, once per PR. An unanswered **overlap** (SKILL.md step 1) goes first: its author, state and opening date take the place of the runs, *so far* is what both PRs do, and the *ask* is whether to stop, trim this PR, or go on. The *ask* is the one redesign that would have made those findings impossible, as a question. A redesign, a smaller scope, a fix in the other system or carrying on is the user's choice, and the section never moves the verdict. The user tends to follow an entry, so a concept earns one only when its *ask* passes both checks:
-  1. **It covers the findings.** Go through every line the log has under the concept, except those marked `stays`, and mark whether the redesign would have prevented it. Some are left over → the concept is too wide: split it, rename its lines in the log, and count each part again from the start. The entry's count is the lines it covers.
-  2. **It is new, and it works.** Look it up among the options that this run's decisions rejected (the discarded file). A rejected one comes back only with something the decision didn't know, and the entry says what. Then try it on a few ordinary cases that work today, with the build you have or a short script. One breaks → another redesign. Trying it takes building the redesign itself → the *ask* ends with "not tried".
-
-  No redesign passes → no entry. One that passes is listed also when you would carry on.
-- **Step back, Decided for you, Needs your decision, Noted and Worth its own PR are numbered with the findings**, continuing the count, so "overrule 4" or "fix 6" is a thing a person can say.
-- **`not this PR's` in Decided for you and Needs your decision** appears only on an item decide.md marked so. A marked question says that a change would go in a PR of its own.
-- ***still goes wrong*** is the decider's `COST`, on every decision that leaves a confirmed fault in the code: here, or at the end of a **Decided** bullet.
-- **A Noted entry is two lines**: what happens, and the fix. Read the code the fix touches before you give its size: that is what the user weighs it by. Its Repro waits in the noted log. It is listed by the run that finds it, like a **Worth its own PR** one; later runs only count it, in the footer, which drops that part when the log held nothing before this run, and the turned-down count when it is 0. That count is the entries step 3 read that are still in the log, in the loop's report too. A decided one adds `↳ *decided:* <decision>`.
-- **Titles are plain language** — "The drag springs back half the time", not "Non-atomic reorder chain".
-- **`---` between sections only**, never between findings.
-- **The emoji vocabulary is closed**: the template's, 🛑 and ❌ as the rules above use them, plus 🔁 and 🔧 after the fix loop, ⚠️ on a `↳` line flagging an unproved fix, and 🏁 and ⚠️ in **Where it stands**. One per heading, none in a finding's sentences.
-
-Omit any heading whose list is empty, and its rule with it. **Approve** when nothing Blocks: **Change before merge** is empty, and no **Needs your decision** item about this PR's own code would Block if the answer went the wrong way. A **Noted**, **Worth its own PR** or **Decided for you** list, however long, does not hold it back. Say what backs the approve in the same sentence — build green, tests green, nothing that blocks. That is a stronger statement than an empty list, and it is the honest one.
-
-Nothing else goes in the report. No counts of what was dropped, no refuted claims, no observations without a consequence, no account of the method. The reader wants the verdict and the work.
-
-A **Noted** or **Worth its own PR** entry clears the same bar as any other: name what breaks, name who meets it. Those sections are for defects the reading turned up, not a home for the observations the bar already rejected.
-
-**If the repo's profile says no emoji, drop them and change nothing else.** The structure does the work; the markers only help the eye find it. Same headings, same bullets, same rules — plain `Approve` and `Request changes`, and `passed` / `failed` in the facts row.
-
-##### Where it stands
-
-**The report ends with this block, and so does each later message that says how something ended**: CI, or what an answer asked for. The end is what the user reads first, so somebody who reads nothing else knows what this run did, what it didn't check, and what is theirs to decide:
-
-```
-## 🏁 Where it stands
-
-**✅ Approve.** CI is green on `<sha>`.
-
-- **Pushed:** 6 fixes in 3 commits. The PR is still a draft.
-- **PR description:** updated, where it said how the reads work.
-- **⚠️ Not checked:** nobody has run the live check again since the last fix.
-
-Still open, besides the numbered entries above:
-
-- **10.** Write the PR description from scratch: it is about 6,000 characters now
-
-The PR can merge as it is. I'd take 2 (useful buckets for the new metrics) and 3b (an issue for the lost offline edit), and leave the rest. Which do you want?
-```
-
-**What this run did** stands here and nowhere else in the message:
-
-- **The branch**: pushed, or committed and not pushed, and why. Then whether the PR is a draft.
-- **The PR**: its description updated, and where, read and still true, or left alone, and why. A comment that was posted.
-- **Nothing changed** → one line that says so.
-- **⚠️ Not checked**: whatever makes the verdict weaker than it sounds. A check that ran before the last change, an outcome nobody traced, a finding without a skeptic, a pass that was skipped. Nothing → no line.
-
-**Each choice stands in one place in a message**, so the user has one list to answer:
-
-- **A numbered entry in the report is the offer.** Its ways to settle it, with their letters, and the size of its fix stand on the entry. The block names it again only in the last line, when you recommend it.
-- **Still open** is for a choice that has no entry, like the push. It takes the next free number. No such choice → leave out the list and its heading.
-- **A message without the report, after an answer**: **Still open** has a line for each choice that is open after that answer, under the report's number, clear on its own. The answer can also close one it doesn't mention (**Reading the answer**).
-- **A message without the report, and no answer since the last one**, like the end of CI: no list. The last line says that the choices above still stand, and repeats the recommendation.
-
-**The last line** says that the PR can merge as it is, when nothing blocks, then which you would take, each number with a few words on what it is, and why when it isn't obvious, and asks. A fix that doesn't block has to be small to be recommended, and its fault likely to be met: one that takes a crash or a database error at the wrong moment is offered with that said, and not recommended, however bad the outcome. Work still running → it says what, and that nothing is needed from the user. Neither → it is the user's next step, like marking the PR ready.
-
-**Reading the answer.** Numbers, letters, "fix 5", "fold 7, 9" and plain words all count, and a bare yes takes what the last line recommends, or the only line when it recommends nothing. A number without its letter means the recommended one. Can't tell which they mean → ask. One that comes while a round runs gets the round after it (loop.md L6).
-
-- **Turned down, by number or by a plain no** → noted in the ledger, and later reports and questions in this run leave it out: the footer counts it. For a **Step back** entry it means carry on.
-- **Offered in the message they answer, and not mentioned** → the same, except a **Step back** entry, which stays open.
-- **Needs your decision**, and a fix that broke something (loop.md L8, item 2), close only on an answer to their question. A plain no and silence leave them open.
+An entry clears the same bar as any finding, in the report and here: name what breaks, and who meets it.

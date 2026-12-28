@@ -210,6 +210,13 @@ The longest loop so far ran for 3 hours and 20 minutes on a PR of 1,200 lines, a
   stricter rules were left out, since each would probably have hidden an earlier entry that the user picked: restarting the
   count when a decider redesigns, dropping an entry the report advises against, and not counting faults the loop brought.
 
+Then a plain review with one blocker and six smaller entries gave a report too long for one screen. The user read only the end, since
+that part repeated the verdict and looked like a result of its own: "I don't know where to start and I don't know what
+to act on, in what order". The findings stood under what kind they were, and what to do about them came in the last
+sentence. So the report is now one list, grouped by what to do and numbered in that order. Causes, repros and
+evidence moved to a file, and the verdict is worded once, at the end. **Fix once** and **fix until green** are listed there again,
+after an earlier cut had left them as half a sentence. Issues, pushing and the bigger fixes happen only when the answer names them.
+
 ## pr-review: why it looks for somebody else's PR first
 
 Over a week, one author's stack of canvas fixes got over twenty reviews. Then it turned out that five open PRs by two

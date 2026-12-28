@@ -123,7 +123,7 @@ came from:
 
 **Passes** when, at `<final>`: V1 is green with every fix test in it (flakes named), and V2 and V3
 found nothing that Blocks — or had no reason to run. Only then is the verdict **✅ Approve**, and only then is
-anything pushed. Facts row: `🔬 verify **passed** at <final short sha>`, with what ran — `V1`,
+anything pushed. Facts row: `verify **passed** at <final short sha>`, with what ran — `V1`,
 `V1 V2`, `V1 V2 V3`. One that ran at an earlier commit names it: `V2 at <sha>`.
 
 **Fails** → nothing is pushed, the verdict is not Approve, and every failure is reported like any
@@ -174,8 +174,8 @@ have started. Its last line decides:
   watch once more.
 - **no checks ran** → leave CI out of the verdict.
 
-Until it returns, an Approve reads `✅ Approve — verify passed locally; CI pending on <sha>`. Red
-CI is a verify failure, handled as above. Either way the message is report.md's **Where it stands** block, with the
+Until it returns, an Approve reads "Approve: verify passed on this machine", with CI still running on the commit. Red
+CI is a verify failure, handled as above. Either way the message is the report's 👉 section, with the
 verdict as it is now.
 
 `gh pr view <n> --json mergeable` answers for the pushed head, so ask it again now, and repeat while it says

@@ -21,4 +21,4 @@ and stop at the first hit: a clone named after the system beside this repo's mai
 (`$(git rev-parse --git-common-dir)/../..`); the dependency's installed or vendored source; the repo
 the PR body or a linked ticket names, read with `gh api repos/<owner>/<name>/contents/<path>`. Ask
 the user nothing for it. Nothing found → the block says **not found**, every verdict that turns on
-the system is unsettled, and the report's facts row says `🔌 counterpart **not read**`.
+the system is unsettled, and the report's facts row says `counterpart **not read**`.
