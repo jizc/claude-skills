@@ -122,7 +122,7 @@ held, or the plan changes. Everything else waits for the report.
 progress messages, the report, comments and descriptions: `[#73](<url>)`, with the URL that `gh` or the tracker gave. A
 commit that isn't pushed stays plain, since its link would lead nowhere.
 
-Batch your own commands wherever one does not need the last one's answer — every `gh` call in step 1, every grep in step 4, is independent. Agents do not batch, whatever their prompt says; parallelism comes only from spawning more of them.
+Batch your own commands wherever one does not need the last one's answer — every `gh` call in step 1, every grep in step 4, is independent.
 
 ### 0. Load the repo's review profile
 
@@ -202,7 +202,7 @@ the thing to catch.
 | a PR number or URL | `gh pr view <n> --json number,url,title,body,state,headRefName,baseRefName,reviews` |
 | nothing, or "this PR" | `gh pr view --json ...` for the current branch; no PR, use the branch |
 | a branch, tag, SHA, `main`, `HEAD~5` | that is the fixed point |
-| nothing at all | ask |
+| nothing, on the default branch with no commits of its own | ask |
 
 **Answers that came with the command** are given: don't ask for them again. `yes` is a yes to pushing, updating the
 PR's description and the live check, and under `loop` to fixing Noted bugs and missing tests too. `no` is a no to all four. Naming some of them
@@ -488,7 +488,7 @@ Each prompt carries **one** claim and nothing else — no other findings, no vot
 >
 > <For a finding marked `adjacent`: "Settle this one by reading. Run something only when reading can't tell."> Read the file at HEAD and whatever else you need. Name any file you write `probe-<claim number>`, and delete it before you return. <While a live check runs: "Another agent is driving the app. Work from the code and tests."> Return the verdict schema from your instructions.
 
-Then apply the verdicts, and this is not negotiable — a refuted finding does not go in the report, however plausible it read:
+Then apply the verdicts. A refuted finding stays out of the report, however plausible it read:
 
 - **confirmed** → it goes in the report. The skeptic's `REPRO` is the evidence, and it carries through to the report's own `Repro` bullet.
 - **confirmed with no `REPRO`** → treat it as refuted. A skeptic that cannot say what sets the fault off has agreed with the finder rather than tested it, and agreement is the thing this pass exists to replace.
@@ -595,7 +595,7 @@ whole: how to write for a tired reader, the shape of the report, and the details
 <scratch>/pr-<n>-discarded.md
 ```
 
-One line each: the claim, and the sentence that killed it. Refuted claims, findings dropped at 7a because nobody meets them — with the blank you could not fill — findings dropped as declared intent, Noted findings already in the thread, findings step 6c settled as refuted — with the evidence — and the options every decision rejected, and the finders' dropped-observation counts. The last line of the details file is the only mention it gets.
+One line each: the claim, and the sentence that killed it. Refuted claims, findings dropped at 7a because nobody meets them — with the blank you could not fill — findings dropped as declared intent, Noted findings already in the thread, findings step 6c settled as refuted — with the evidence — and the options every decision rejected, and the finders' `DROPPED` lines. The last line of the details file is the only mention it gets.
 
 **Print the report, whole, as your own message text — before any question.** Read step 8's deliver.md first: the report and
 its question are one message, and its 👉 section asks. A host may offer a

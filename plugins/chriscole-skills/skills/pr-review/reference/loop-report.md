@@ -37,21 +37,21 @@ is left, or what the fixes broke.
 **Take every `fixed` or `dropped` finding's line out of the noted log and the waiting file**: if the fault
 ever comes back, it is news. Do it again after the answer, and put back the line of one that is `noted` again.
 
-**Before you print it**, so that it can say how these went:
+**Before you print it**, in this order, so that it can say how these went:
 
-1. **Push, if the user already said yes**, on their own branch, when verify passed, nothing that Blocks is left but an
-   `author-step`, and item 2 below has nothing to ask. Search the ledger for `brought` to know: one that is neither
-   `fixed` nor `dropped` holds the push. Then [deliver.md](./deliver.md)'s **Closing** push, description and record.
-2. Write the ledger's last state into the discarded-reasoning file, and again after
-   the answer when it changed a state. Stop a live check's app, but keep its harness and scripts in `<scratch>`: an
-   answer can start another round.
-3. Move the lines still waiting into the noted log (SKILL.md **The PR's logs**), and add to this run's part of the
-   found log what the loop confirmed since 7d, except `adjacent` and `dropped` findings, each with `· round <k>`.
-   Mark each `ruled-fine` one `stays`, and each `escalated` one that Blocks `asked`. Do it again after the answer.
-4. **After a push, start the CI watch, and print the report without its result.** Start it as verify.md **Pushed**
-   says, in the background and awaited nowhere, a script included. CI can take longer than the whole last round, and
-   the user is waiting for a report that is ready. Its end starts a turn of its own, for the
-   report's 👉 section alone.
+- **Push, if the user already said yes**, on their own branch, when verify passed, nothing that Blocks is left but an
+  `author-step`, and item 2 of the numbered list below has nothing to ask. Search the ledger for `brought` to know:
+  one that is neither `fixed` nor `dropped` holds the push. Then [deliver.md](./deliver.md)'s **Closing** push, description and record.
+- Write the ledger's last state into the discarded-reasoning file, and again after
+  the answer when it changed a state. Stop a live check's app, but keep its harness and scripts in `<scratch>`: an
+  answer can start another round.
+- Move the lines still waiting into the noted log (SKILL.md **The PR's logs**), and add to this run's part of the
+  found log what the loop confirmed since 7d, except `adjacent` and `dropped` findings, each with `· round <k>`.
+  Mark each `ruled-fine` one `stays`, and each `escalated` one that Blocks `asked`. Do it again after the answer.
+- **After a push, start the CI watch, and print the report without its result.** Start it as verify.md **Pushed**
+  says, in the background and awaited nowhere, a script included. CI can take longer than the whole last round, and
+  the user is waiting for a report that is ready. Its end starts a turn of its own, for the
+  report's 👉 section alone.
 
 **Then print it.** Its entries, and the questions in its 👉 section, cover the choices
 below that apply, each in the group and the words report.md gives it. None applies → ask nothing:

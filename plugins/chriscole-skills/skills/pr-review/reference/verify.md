@@ -15,9 +15,11 @@ git status --porcelain        # must be empty
 git rev-parse HEAD            # <final>
 ```
 
-A loop that stopped can leave uncommitted hunks behind: `git stash push -u` them first, and
-`git stash pop` after. `<start>` is the SHA before the first fix — the loop's preflight (L0)
-records it.
+A loop that stopped can leave uncommitted hunks behind. Take them out first: `git reset -q`, then `bash
+<skill dir>/scripts/hold.sh out <scratch>/leftover.patch`, which with no files named takes everything. `hold.sh in`
+with that patch puts them back after. (The git stash is shared with every other worktree.)
+
+`<start>` is the SHA before the first fix — the loop's preflight (L0) records it.
 
 **Spend it in order of cost**: V1, then V2, then V3, each once the one before it is green. V1 is a shell run; V2
 and V3 are agents and run only when they can find something V1 cannot. A failure in one changes the tree that
@@ -85,7 +87,8 @@ small, and step 5's full paste would cost more than the reading:
 > Return the schema from your instructions and nothing else.
 
 Each candidate goes to one `pr-review-verifier`, all in one message, as step 6, with L4's question about
-`<start>` — at most the four of highest consequence; a focused read of a small diff that returns more is guessing. Confirmed with
+`<start>`: every one proposed as Blocks, and Noted ones, the highest consequence first, up to four in all. Name the
+rest under **Not checked** (report.md, **The ending**). Confirmed with
 a `REPRO`, and through 7a, it goes by where it came from, by the same two rules as an `ALSO WRONG` under V3. One
 that is only Noted has its line added to the waiting file, as SKILL.md 7c says.
 

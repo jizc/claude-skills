@@ -17,7 +17,7 @@ The author is reading this at the end of their day, on a phone, on a change they
 
 **Rules that make that happen:**
 
-- **One idea per sentence. Twenty words at most.** Active voice, present tense. Two short sentences always beat one correct long one.
+- **One idea per sentence.** Active voice, present tense. Split a sentence that carries two ideas, and keep the words that make it correct.
 - **Name a person and what they are doing.** "An author dragging a moment", "a learner halfway through a module", "whoever deploys this next". Not "the caller", "the consumer", "the client".
 - **Use the repo's nouns and no others.** The repo's glossary is the vocabulary — `CONTEXT.md`, `GLOSSARY.md`, or whatever the profile names. Define anything it omits in one clause, the first time. If you invented the word, it was probably not worth saying.
 - **Keep code-internal words out of the effect sentence.** Payload, snapshot, invariant, idempotent, propagate, hydrate, dereference, non-atomic, race — these describe the machine, not the person. They belong in the mechanism sentence, once, or nowhere.
@@ -82,7 +82,7 @@ CI is green on [`a1b2c3d`](https://github.com/example/shop/commit/a1b2c3d), and 
 For example: "1a, fix once, push".
 ```
 
-**The title** is what the PR does, in the author's terms, at most fifteen words. In front of it stands ✅ for **Approve** or 🛑 for **Request changes**. It is bold italic text and not a heading: a terminal would style the emoji along with a heading.
+**The title** is what the PR does, in the author's terms, short enough for one line. In front of it stands ✅ for **Approve** or 🛑 for **Request changes**. It is bold italic text and not a heading: a terminal would style the emoji along with a heading.
 
 **Approve** when nothing Blocks, and no question about this PR's own code would Block if the answer went the wrong way. However long the other lists are, they don't hold it back.
 

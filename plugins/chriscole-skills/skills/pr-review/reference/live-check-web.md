@@ -66,7 +66,7 @@ pixels; they survive batching and re-renders.
   native file dialog the browser cannot drive). Say so and move on. Do not go looking for a way
   round; unreachable is a legitimate result and the reader needs to know which parts were not
   exercised.
-- You have found the defect the claim was about. Stop — the skeptic in step 6 does the rest.
+- A point has failed. Give it its verdict and go on to the next: the skeptic in step 6 does the rest.
 - On a list of findings: each finding's `REPRO` has run, or hit a step this mode cannot take.
   Give it its verdict and move to the next. Stop after the last.
 
