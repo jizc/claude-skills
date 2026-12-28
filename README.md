@@ -228,6 +228,11 @@ such fixes, and the user picked both, as in the loop before. So under `loop` a y
 missing tests from the first review. A description is still rewritten from scratch only on a pick, since that replaces the
 author's whole text.
 
+`loop.md` had grown to 41,000 characters, all of it read in every loop. A round, the closing report and three rare cases now
+have files of their own. Seven situations were walked through by fresh agents on the old text and the new, with the same
+decisions. Both texts also left three things open, which are now settled: a fixer is told which good fix in its files to
+keep, a reworded comment no longer holds back the whole fix, and a test that breaks in the last round takes its fix out.
+
 ## pr-review: why it looks for somebody else's PR first
 
 Over a week, one author's stack of canvas fixes got over twenty reviews. Then it turned out that five open PRs by two

@@ -90,7 +90,7 @@ For example: "1a, fix once, push".
 
 | Ruling | Group |
 |---|---|
-| **Needs your decision**, a `stuck` finding, **Step back**, a fix that broke something (loop.md L8, item 2) | 🤔 **Your call** |
+| **Needs your decision**, a `stuck` finding, **Step back**, a fix that broke something (loop-report.md, item 2) | 🤔 **Your call** |
 | **Change before merge** (it Blocks), an `author-step` | 🛠️ **Fix now**, before the others, ending with "This one blocks the merge." |
 | **Noted**, and you recommend the fix | 🛠️ **Fix now** |
 | **Noted**, any other; rewriting the PR's description (deliver.md **Closing**; its *Fix* says that it happens after the push) | 💡 **Fix too, if you want** |
@@ -150,7 +150,7 @@ What the answer closes:
 
 - **Turned down, by number or by a plain no** → noted in the ledger, and later reports and questions in this run leave it out. For a **Step back** entry it means carry on.
 - **Shown in the message they answer, and not mentioned** → the same, except a **Your call** entry. Nothing is done about it: no fix, no issue, no push. Its line in the noted log keeps later runs from listing it again. Only **push** is offered again, as long as commits that passed verify are not pushed and nothing is marked `brought`.
-- **A Your call entry**, and a fix that broke something (loop.md L8, item 2), close only on an answer that names them. A plain no, a bare yes and silence leave them open, except that a plain no closes a **Step back** entry.
+- **A Your call entry**, and a fix that broke something (loop-report.md, item 2), close only on an answer that names them. A plain no, a bare yes and silence leave them open, except that a plain no closes a **Step back** entry.
 
 ## The details file
 
