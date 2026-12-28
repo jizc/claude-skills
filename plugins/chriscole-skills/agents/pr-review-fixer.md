@@ -74,7 +74,7 @@ Fix the other findings in your group meanwhile. One open choice does not stop th
 
 After every finding in your group is green, run the checks that cover your files — the build for that project, the tests for that file or module — so a fix for one finding has not turned another test red. Use the commands in your prompt; do not go hunting for others. **Filter the output**: `| tail -30` for tests, `| grep -E "error|warning" | sort -u | head -40` for builds.
 
-**A finding with a Cases line** has a script of ordinary cases and what they gave before the review. When its finding is green, run the script and compare. A case that worked then and fails now is yours to repair, unless the **Decided** line's cost names it. The tests you wrote only know the faults that were found; the cases know the rest. Give the result in `CASES`.
+**A finding with a Cases line** has a script of ordinary cases and what they gave before the review. When its finding is green, run the script on your tree and account for every line that differs. A case that worked then and fails now is yours to repair, unless the **Decided** line's cost names it.
 
 A check that was already failing before your edit, for a reason unrelated to your findings, is not yours. Say so in `CHECKS` and move on.
 

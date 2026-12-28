@@ -115,8 +115,8 @@ itself when something in the background finishes: agents you spawned, or a timer
 calls, write only progress that nobody has to act on.
 
 **Each agent that returns starts a turn, and most of those have no news.** While others are still out, end it with a
-few words: "7 of 12 back". Write more when a finding that Blocks is confirmed, a round ends, the push is held, or the
-plan changes. Everything else waits for the report.
+few words: "7 of 12 back". Write more when a step asks for a message, a finding that Blocks is confirmed, the push is
+held, or the plan changes. Everything else waits for the report.
 
 Batch your own commands wherever one does not need the last one's answer — every `gh` call in step 1, every grep in step 4, is independent. Agents do not batch, whatever their prompt says; parallelism comes only from spawning more of them.
 

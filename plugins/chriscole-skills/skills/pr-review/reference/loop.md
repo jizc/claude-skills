@@ -258,7 +258,7 @@ Spawn one `pr-review-decider` per question, **all in a single message**, with
 [decide.md](./decide.md)'s prompt: the question is the fixer's `NOTE`, the competing shapes are its
 `OPTIONS`, and the intent brief, digest and overrides log are the review's. Apply what comes back:
 
-- **decided, `CHANGE: needed`** → `open`, with the decision as its **Decided** line, for the next round.
+- **decided, `CHANGE: needed`** → `open`, with the decision and its `COST` as its **Decided** line, for the next round.
   Asking **does not count as an attempt**.
 - **decided, `CHANGE: none`** → `ruled-fine`, when it passes decide.md's check of what it costs.
 - **settled confirmed** → `open`, with the decider's `REPRO`. **Settled refuted** → `dropped`, with the

@@ -38,12 +38,12 @@ Rung 5 always produces an answer. That is the point: running out of evidence is 
 
 Name the options you rejected, one line each with why. The user reads those to decide whether to overrule you, so they have to be the real alternatives, not straw men.
 
-**Try a rule before you return it**, when your prompt says so. A rule that reads right can still break ordinary code that none of the findings mention.
+**Try a rule before you return it**, when your prompt says so:
 
 1. Make a copy outside the working tree: `git worktree add --detach <path outside the repo> <start>`. Build there.
-2. Write a script in the scratch directory that prints one line per case: its input, and what came out. Take the cases from what people normally write or do here, the findings' Repros, and their neighbours. Generate them when that is cheap; hundreds beat ten.
-3. Run it on the copy as it is, and save the output. When `HEAD` has moved on from `<start>`, bring the copy to `HEAD` now.
-4. Put the rule into the copy and run the script again. Read every line that changed. A case that worked and now fails means another rule, or a `COST` that names it.
+2. Write a script in the scratch directory that takes the folder to run on, and prints one line per case: its input, and what came out. Take the cases from what people normally write or do here, the findings' Repros, and their neighbours. Generate them when that is cheap; hundreds beat ten.
+3. Run it on the copy at `<start>`, and save the output.
+4. Check out the working tree's `HEAD` in the copy when that is a later commit, put the rule in, and run the script again. The rule is tried when every line that differs from the saved output is either an improvement or named in `COST`. Otherwise change the rule and repeat.
 5. Remove the copy with `git worktree remove --force`. The script and the saved output stay.
 
 A rule about text or layout, or code that can't be built here, has nothing to run: say why in `CASES`.
@@ -84,7 +84,7 @@ DECISION: one sentence — what to do, in plain words; for settled refuted, why 
 CHANGE: needed | none — whether the code should change because of this decision, also when it is older than the PR; the review rules afterwards on which PR the change belongs to
 BASIS: intent | rule | override | precedent | default — <the quote, or path:line for each precedent>
 COST: the worst that still goes wrong with this decision, and who meets it | none
-CASES: <command that runs them on the working tree> · <file with the output at <start>> · <n> cases, <k> that worked now fail: <which> | not tried — why; only when your prompt says to try the rule
+CASES: <command, with the folder to run on left as `<folder>`> · <file with the output at <start>> · <n> cases, <k> that worked now fail: <which> | not tried — why; only when your prompt says to try the rule
 REJECTED: <option> — <why>; one per line; omit for settled
 UNDO: cheap | costly | irreversible — one clause on what undoing it would take
 ESCALATE: irreversible | security | no-evidence user-visible | cost | profile — escalate only
