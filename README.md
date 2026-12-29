@@ -233,6 +233,10 @@ have files of their own. Seven situations were walked through by fresh agents on
 decisions. Both texts also left three things open, which are now settled: a fixer is told which good fix in its files to
 keep, a reworded comment no longer holds back the whole fix, and a test that breaks in the last round takes its fix out.
 
+A prompt audit then took out the limit of twenty words per sentence, as dated. The next loop's report was about 530 words for
+six small entries, and the user called it a wall of text. The limit is back, and an entry now gets one sentence after its title,
+where it had up to three. **These limits are there on purpose**: the rest goes in the details file, for "explain 3".
+
 ## pr-review: why it looks for somebody else's PR first
 
 Over a week, one author's stack of canvas fixes got over twenty reviews. Then it turned out that five open PRs by two

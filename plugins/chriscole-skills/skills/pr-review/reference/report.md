@@ -17,7 +17,7 @@ The author is reading this at the end of their day, on a phone, on a change they
 
 **Rules that make that happen:**
 
-- **One idea per sentence.** Active voice, present tense. Split a sentence that carries two ideas, and keep the words that make it correct.
+- **One idea per sentence. Twenty words at most.** Active voice, present tense. Split a sentence that carries two ideas, and keep the words that make it correct.
 - **Name a person and what they are doing.** "An author dragging a moment", "a learner halfway through a module", "whoever deploys this next". Not "the caller", "the consumer", "the client".
 - **Use the repo's nouns and no others.** The repo's glossary is the vocabulary — `CONTEXT.md`, `GLOSSARY.md`, or whatever the profile names. Define anything it omits in one clause, the first time. If you invented the word, it was probably not worth saying.
 - **Keep code-internal words out of the effect sentence.** Payload, snapshot, invariant, idempotent, propagate, hydrate, dereference, non-atomic, race — these describe the machine, not the person. They belong in the mechanism sentence, once, or nowhere.
@@ -37,21 +37,21 @@ Everything the user reads, in this shape:
 
 ## 🤔 Your call
 
-1. **An order from two tabs can be stored twice.** A buyer with two tabs open comes back online, and both tabs send the same order. Nothing in the repo says which one should win.
+1. **An order from two tabs can be stored twice.** Both tabs send it when the buyer comes back online. Nothing in the repo says which one should win.
    ↳ **1a** keep the first · **1b** keep the last · *I'd take 1a:* online orders work that way.
 
 ## 🛠️ Fix now
 
-2. **Nothing tests that a resent order is checked against the main database.** If a later edit breaks this, a buyer can pay twice, and every test still passes. This one blocks the merge.
+2. **Nothing tests that a resent order is checked against the main database.** If a later edit breaks this, a buyer can pay twice. This one blocks the merge.
    ↳ *Fix:* two more cases in the test that already checks this for `UpdateOrder`.
 
-3. **The PR's description doesn't warn about the first sync after the update.** A shop with a long queue can look frozen for a minute, and whoever deploys this isn't told.
+3. **The PR's description doesn't warn about the first sync after the update.** A shop with a long queue can look frozen for a minute.
    ↳ *Fix:* one line under the description's risks.
 
 ## 💡 Fix too, if you want
 
-4. **A stored order can be reported as failed.** If the database fails right after the write, the buyer sees "Order failed" for an order that went through, and may order again.
-   ↳ *Fix:* retry the confirmation. This is the biggest one: it changes how results are handled, and needs a test.
+4. **A stored order can be reported as failed.** If the database fails right after the write, the buyer sees "Order failed" and may order again.
+   ↳ *Fix:* retry the confirmation. This is the biggest one: it changes how results are handled.
 
 5. **Coupons are not checked again when the order is sent.** A buyer who comes back online after a week still gets last week's discount.
    ↳ *Ruled fine:* the terms promise the price from when the order was made. Say "overrule 5" to change it.
@@ -60,7 +60,7 @@ Everything the user reads, in this shape:
 
 These bugs were there before, and the PR works without fixing them.
 
-6. **Undoing a removal right away can lose the item.** A buyer removes an item from the cart and undoes it while the page is still saving. The cart looks right, but the item is gone after a reload. [#73](https://github.com/example/shop/issues/73) is related, but doesn't cover this.
+6. **Undoing a removal right away can lose the item.** The cart looks right, but the item is gone after a reload. [#73](https://github.com/example/shop/issues/73) is related, but doesn't cover this.
 
 ## 👉 Request changes, because of 2
 
@@ -99,13 +99,16 @@ For example: "1a, fix once, push".
 
 **You recommend a Noted fix** when it is small and its fault is likely to be met, or when it only touches tests, comments, docs or the PR's text. One that takes a crash or a database error at the wrong moment goes under **Fix too**, however bad the outcome. Read the code a fix touches before you say how big it is.
 
-**An entry** is a plain-language title, then what happens, in one to three sentences: who is doing what, what goes wrong, and what they are left with. Entries that aren't caused by this PR get as much as the others. Then one line, starting with ↳, on its own:
+**An entry** has three parts, in every group:
 
-- *Fix:* one sentence, and what makes it big when it is more than a few lines. A **Decided** choice with a real alternative is said here: "reject it, as the import does, instead of a default". Its `COST`, when it has one, is said here too.
-- *Ruled fine:* the reason, and the worst that still goes wrong when the first sentences don't say it.
-- the lettered options of a **Your call** entry, and which you would take and why, when the evidence leans one way. An item marked `not this PR's` says that a change goes in a PR of its own.
+1. **The title**: what goes wrong, in plain language.
+2. **One sentence** with what the title leaves out: who meets it and when, or what they are left with. A second one carries only what the reader needs in order to answer: "This one blocks the merge.", a related issue, or why a **Your call** is open. A **Step back** or overlap entry takes the sentences its facts need (below).
+3. **One line starting with ↳**, on its own:
+   - *Fix:* one sentence. A **Decided** choice with a real alternative is said in it: "reject it, as the import does, instead of a default". A second one carries only its `COST`, or what makes it big when it is more than a few lines.
+   - *Ruled fine:* the reason in one sentence, then `Say "overrule 5" to change it.` The worst that still goes wrong gets a sentence between them when the entry hasn't said it.
+   - the lettered options of a **Your call** entry, and which you would take and why, when the evidence leans one way. An item marked `not this PR's` says that a change goes in a PR of its own.
 
-Paths, causes, repros and evidence stay in the details file.
+Everything else about it goes in the details file, where "explain 3" finds it: paths, causes, code examples, repros, other ways to reach the fault, and what was tried.
 
 **The numbers run through all the groups**, so "fix 5" means one thing. A letter belongs to its number.
 
@@ -124,7 +127,7 @@ No redesign passes → no entry. One that passes is listed also when you would c
 **The 👉 section is where the user starts reading**, so somebody who reads nothing else knows the verdict, what this run did, what it didn't check, and how to answer. It has, in this order:
 
 1. **The verdict, in the heading**: "Request changes, because of 2", "Approve: the PR can merge as it is", or "Approve, once the fixes are pushed".
-2. **One short paragraph**, or two when there is much to say: CI or the machine checks, at which commit. What this run changed: fixes, commits, pushed or not and why, the PR's description, a comment; or "I changed nothing". Then whatever makes the verdict weaker than it sounds: a check that failed or didn't run, a check that ran before the last change, an outcome nobody traced, a finding without a skeptic, a counterpart nobody read. The other files call this **Not checked**. Last, the path of the details file.
+2. **One paragraph, at most five sentences**: CI or the machine checks, at which commit. What this run changed: fixes, commits, pushed or not and why, the PR's description, a comment; or "I changed nothing". Then whatever makes the verdict weaker than it sounds: a check that failed or didn't run, a check that ran before the last change, an outcome nobody traced, a finding without a skeptic, a counterpart nobody read. The other files call this **Not checked**. Last, the path of the details file.
 3. **After fix rounds**, one line before that path: `<n>` fixed in `<k>` rounds, `<b>` of them faults from the loop's own fixes (leave out a 0), `+<a> −<d>` lines. A fix without a test that should have one, or one that rewrote an author's line, is named here with a few words.
 4. **The questions**: the **Your call** numbers that need an answer, then how to fix what is under **Fix now**, then what can be added. deliver.md says which ways and additions apply. Leave out what doesn't, and give the example only when there is more than one thing to answer.
 
@@ -132,7 +135,7 @@ Nothing to answer → the user's next step in one sentence, like marking the PR 
 
 **Later messages in the same run** don't repeat the report:
 
-- **After an answer**, a fix round included → what it asked for and how that went, with links to issues it made. Before it, the title and the groups again with only what is open now. An entry keeps its number and takes one line, clear on its own. A new one takes the next free number, and is written whole. The answer can also close an entry it doesn't mention (**Reading the answer**).
+- **After an answer**, a fix round included → what it asked for and how that went, one sentence for each thing, with links to issues it made. Before it, the title and the groups again with only what is open now. An entry keeps its number and takes one line, clear on its own. A new one takes the next free number, and is written whole. The answer can also close an entry it doesn't mention (**Reading the answer**).
 - **No answer since the last message**, like the end of CI → no groups. One sentence says that the questions above still stand, or, with none open, what the user's next step is.
 
 ## Reading the answer
@@ -166,7 +169,7 @@ build **passed** · tests **passed** · tripwires **clear** · live check **pass
 
 `path:line` · <blocks: the Severity clause it meets | noted> · <new here | there before this PR>
 
-- **What happens**: <as in the report>
+- **What happens**: <the full account: who meets it, every way to reach it, what they are left with>
 - **Why**: <the mechanism, one sentence: this is where the code words go>
 - **Repro**: <the finding's `REPRO`, copied>
 - **Fix**: <one sentence>
