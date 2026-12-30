@@ -11,7 +11,7 @@ round come on top of it:
   up in the last round or in verify. The user should not get a commit back with a new fault in it;
 - one for an **answer that came while a round ran**, for what it names. General words, like "fix the small ones too",
   name the findings the user had been shown by then. Any other that turns up later is `noted`, for the report, unless
-  it is `brought`.
+  L1 takes it in.
 
 **Every pass that commits a code fix is a round**, a two-line one too: it has a number, a fixer, and all of L2 to L6.
 
@@ -71,7 +71,8 @@ is not `brought`. The loop repairs what it broke: a `brought` finding that is on
   every `noted` finding from the first review that has not failed two attempts, where something goes wrong for whoever
   uses the product that didn't, or clearly less, at the `<PR base>`, or where a test is missing or weak and the repo has
   a harness that can run it. One that is only clumsy wording or a broken rule waits for a pick by number, and so does
-  one that a later step turns up, unless it is `brought`.
+  one that a later step turns up. Two kinds go in all the same: a `brought` one, and, with that yes, a missing or weak
+  test that L4 finds for what the loop's own fixes changed. When L4 finds it in a round that changed only tests, it waits.
 
 Later steps add `held`, `fixed`, `stuck`, `dropped`, and `candidate`: claimed, with no skeptic's verdict yet.
 
@@ -107,6 +108,10 @@ back** entry again, with its answer taken out of the found log.
   `git blame -s -l <PR base>..HEAD -L <line>,+<count> -- <file>`. The options are "keep the author's line"
   and the fix. When the fix stands, quote those lines in its **Decided** line, which covers them. A choice
   already made stands: quote the lines, ask nothing.
+
+**Show each of these deciders the concept whole.** Its `noted` and `adjacent` findings go in the question too, as ones that
+don't have to be fixed: of two rules about as small, the one that settles them as well is better, since a later pick would
+otherwise replace this fix. Once the fix is proved, run their Repros. One that no longer happens becomes `fixed` with it.
 
 **Nothing `open`, and no base merge just marked `fixed`** → skip to L8. The PR is **already green** when its
 build and tests are, and no `escalated` or `author-step` finding Blocks.

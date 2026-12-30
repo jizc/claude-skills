@@ -31,7 +31,8 @@ text, add a line: the rule, then what happens without it. The story of a single 
 - **A rule that settles several findings is tried on ordinary cases first.** One decided by reading broke working code, and
   so did its repair.
 - **Findings with one concept go to a decider as one question, fixed ones included.** Fixed one case at a time, the same
-  concept comes back in the next round or run.
+  concept comes back in the next round or run. The ones that don't have to be fixed are shown too: one rule was thrown out
+  within the hour, when the user picked the two findings it had left.
 
 ## The loop
 
@@ -46,6 +47,8 @@ text, add a line: the rule, then what happens without it. The story of a single 
 - **Without `loop`, nothing changes before the user has picked it.** A plain review once fixed four things before its report.
 - **Under `loop`, a yes covers mistakes in the PR's text and missing tests.** One loop waited 38 minutes for a yes to removing
   three words.
+- **That yes also covers the tests that the loop's own fixes lack.** Two loops ended by asking about such gaps, and the user
+  picked every one. In one of them, the last answer, round and push were for nothing else.
 - **Look for shells that still run before the report.** An agent that had handed in its report kept one looping for a day.
 - **The loop's steps are in files of their own.** As one file, 41,000 characters were read in every loop.
 

@@ -25,7 +25,8 @@ agent, and asks everything the loop will need **once, together**, so it can run 
 - **update the PR's description when done?** — only on the user's own PR. A yes covers what deliver.md **Closing** says,
   after the push, and correcting what the review finds wrong in the PR's text, as loop.md L1 says;
 - **fix the bugs this PR introduced, also when they are only Noted, and add the tests it lacks?** A yes
-  covers what the first review finds: what later rounds turn up is listed, unless a fix broke it.
+  covers what the first review finds. What later rounds turn up is listed, except what a fix broke and the tests that a fix
+  lacks, as loop.md L1 says.
 
 **Ask at once.** The user has just pressed enter and is still there. One batch of commands is all it takes: the
 profile lookup (SKILL.md step 0), `gh pr view` with `mergeable`, `git status`, the names of the changed files, and
