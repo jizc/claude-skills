@@ -29,9 +29,9 @@ round counted, those on top of the cap too, and the lines from `git diff --short
   the commit that brought it, and what worked before. A `picked` one that came back says why it was not fixed.
   Others that the user has turned down in this run are only counted, in the details file.
 
-The verdict is **✅ Approve** only when nothing that Blocks is left — `open`, `escalated`, `stuck` or
+The verdict is **Approve** only when nothing that Blocks is left — `open`, `escalated`, `stuck` or
 `author-step` — and the tree is proved: verify passed at the commit being reported, or nothing was
-committed and the PR is **already green** (L1). Otherwise **🛑 Request changes**, and the reason names what
+committed and the PR is **already green** (L1). Otherwise **Request changes**, and the reason names what
 is left, or what the fixes broke.
 
 **Take every `fixed` or `dropped` finding's line out of the noted log and the waiting file**: if the fault
@@ -45,13 +45,15 @@ ever comes back, it is news. Do it again after the answer, and put back the line
 - Write the ledger's last state into the discarded-reasoning file, and again after
   the answer when it changed a state. Stop a live check's app, but keep its harness and scripts in `<scratch>`: an
   answer can start another round.
+- Stop what this run left running. An agent that has handed in its report stays open while a shell it started still
+  runs, so go by the session's list of tasks and shells, its agents' included, and not by an agent's status.
 - Move the lines still waiting into the noted log (SKILL.md **The PR's logs**), and add to this run's part of the
   found log what the loop confirmed since 7d, except `adjacent` and `dropped` findings, each with `· round <k>`.
   Mark each `ruled-fine` one `stays`, and each `escalated` one that Blocks `asked`. Do it again after the answer.
 - **After a push, start the CI watch, and print the report without its result.** Start it as verify.md **Pushed**
   says, in the background and awaited nowhere, a script included. CI can take longer than the whole last round, and
   the user is waiting for a report that is ready. Its end starts a turn of its own, for the
-  report's 👉 section alone.
+  report's title line and 👉 section alone.
 
 **Then print it.** Its entries, and the questions in its 👉 section, cover the choices
 below that apply, each in the group and the words report.md gives it. None applies → ask nothing:

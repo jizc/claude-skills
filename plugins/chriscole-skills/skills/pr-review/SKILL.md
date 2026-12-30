@@ -617,7 +617,7 @@ reached, so the next one can start here.
 fix until green runs to the round cap. Invoked as `/pr-review loop`, step 8 asks nothing: go
 straight to loop.md L1. **Review → fix → verify**: the loop ends with
 [reference/verify.md](./reference/verify.md) on the final commit, and once a fix changed more than comments or docs, only a
-verify that passes makes the verdict **✅ Approve**.
+verify that passes makes the verdict **Approve**.
 
 ## When something goes wrong
 

@@ -46,9 +46,9 @@ loop's git work, from the repo root:
 
 ### L1. Set up the ledger
 
-**First tell the user where the PR stands**, unless 7d's full report is on screen: the report's title line, the verdict, the titles
+**First tell the user where the PR stands**, unless 7d's full report is on screen: the report's title line with 🔧, the verdict, the titles
 under **Change before merge**, any **Step back** entry, one line each, and how many are Noted. When nothing Blocks,
-say that the PR can merge as it is, and that the rounds to come only fix Noted findings. Print it when this step's
+say so, and that the PR is ready once the rounds to come have fixed the Noted findings. Print it when this step's
 deciders or L2's fixers are running, as the message that ends the turn: what they return starts the next one.
 
 **Keep the review's intent brief, standards digest, usage map, Decisions in the code and counterpart.**
@@ -99,8 +99,9 @@ back** entry again, with its answer taken out of the found log.
 
 - its **Fix** names more than one shape, or it is a **Step back** redesign, and it has no **Decided** line;
 - it has no **Decided** line, and its **Fix** lists by hand the cases it covers, or it shares its concept (SKILL.md
-  **The PR's logs**) with two or more other `open` findings that have none. Ask one question for the whole group:
-  which one rule would make them all impossible? The answer is the **Decided** line of each, with its `CASES`;
+  **The PR's logs**) with two or more others: `open` ones that have none, or ones already fixed, in the ledger or in
+  the found log. Ask one question for the whole group, and say how each fixed one was fixed: which one rule would make
+  them all impossible? The answer is the **Decided** line of each `open` one, with its `CASES`;
 - its **Fix** removes or rewrites an author's line that is not covered, as
   [loop-authors-lines.md](./loop-authors-lines.md) defines both. Blame the lines it would change:
   `git blame -s -l <PR base>..HEAD -L <line>,+<count> -- <file>`. The options are "keep the author's line"

@@ -270,5 +270,5 @@ it. A new finding `from` a fix has no hunks yet, so it keeps nothing out. Before
 `git status --porcelain` — not `git diff --stat`, which misses new files — must show only what you are about
 to add, plus the files you are leaving out on purpose.
 
-Follow the repo's commit convention when it has one (`git log --format=%s -15` shows it). Nothing that can be
-committed → say so, and go on.
+Follow the repo's commit convention when it has one (`git log --format=%s -15` shows it), and keep the subject within
+72 characters. Nothing that can be committed → say so, and go on.

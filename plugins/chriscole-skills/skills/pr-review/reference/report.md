@@ -82,7 +82,14 @@ CI is green on [`a1b2c3d`](https://github.com/example/shop/commit/a1b2c3d), and 
 For example: "1a, fix once, push".
 ```
 
-**The title** is what the PR does, in the author's terms, short enough for one line. In front of it stands ✅ for **Approve** or 🛑 for **Request changes**. It is bold italic text and not a heading: a terminal would style the emoji along with a heading.
+**The title** is what the PR does, in the author's terms, short enough for one line. The icon in front of it says how the PR stands now, and each message with the title picks it afresh. The first one that fits:
+
+- 🔧 this run is still working on it: deciding, fixing, proving or verifying, whatever the verdict is so far.
+- 🛑 **Request changes**.
+- ⏳ **Approve**, but it can't be merged yet: the fixes aren't pushed, or CI on the pushed commit is still running or isn't known.
+- ✅ **Approve**, and it can be merged this minute.
+
+The title is bold italic text and not a heading: a terminal would style the emoji along with a heading.
 
 **Approve** when nothing Blocks, and no question about this PR's own code would Block if the answer went the wrong way. However long the other lists are, they don't hold it back.
 
@@ -116,9 +123,9 @@ Everything else about it goes in the details file, where "explain 3" finds it: p
 1. **It covers the findings.** Go through every line the log has under the concept, except those marked `stays`, and mark whether the redesign would have prevented it. Some are left over → the concept is too wide: split it, rename its lines in the log, and count each part again from the start. The entry's count is the lines it covers.
 2. **It is new, and it works.** Look it up among the options that this run's decisions rejected (the discarded file). A rejected one comes back only with something the decision didn't know, and the entry says what. Then try it on a few ordinary cases that work today, with the build you have or a short script. One breaks → another redesign. Trying it takes building the redesign itself → the *ask* ends with "not tried".
 
-No redesign passes → no entry. One that passes is listed also when you would carry on.
+No redesign passes → no entry, and a line in the discarded file instead: the concept, its runs, the redesign you weighed and the check it failed. So every concept that reaches the count ends up in the report or in that file. One that passes is listed also when you would carry on.
 
-**The emojis are the ones shown**, one per heading, and 🛑 and ✅ only on the title. The profile says no emoji → leave them out, and put "Approve:" or "Request changes:" before the title.
+**The emojis are the ones shown**, one per heading, and the four icons above only on the title. The profile says no emoji → leave them out, and put "Working:", "Request changes:", "Approve, not yet ready:" or "Approve:" before the title.
 
 **No tables in the report**: a terminal wraps them into rubble. No counts of what was dropped, no refuted claims, no account of the method.
 
@@ -136,7 +143,7 @@ Nothing to answer → the user's next step in one sentence, like marking the PR 
 **Later messages in the same run** don't repeat the report:
 
 - **After an answer**, a fix round included → what it asked for and how that went, one sentence for each thing, with links to issues it made. Before it, the title and the groups again with only what is open now. An entry keeps its number and takes one line, clear on its own. A new one takes the next free number, and is written whole. The answer can also close an entry it doesn't mention (**Reading the answer**).
-- **No answer since the last message**, like the end of CI → no groups. One sentence says that the questions above still stand, or, with none open, what the user's next step is.
+- **No answer since the last message**, like the end of CI → the title with its icon as it is now, and no groups. One sentence says that the questions above still stand, or, with none open, what the user's next step is.
 
 ## Reading the answer
 

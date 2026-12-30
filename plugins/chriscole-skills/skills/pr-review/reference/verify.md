@@ -125,7 +125,7 @@ came from:
 ## Green, or not
 
 **Passes** when, at `<final>`: V1 is green with every fix test in it (flakes named), and V2 and V3
-found nothing that Blocks — or had no reason to run. Only then is the verdict **✅ Approve**, and only then is
+found nothing that Blocks — or had no reason to run. Only then is the verdict **Approve**, and only then is
 anything pushed. Facts row: `verify **passed** at <final short sha>`, with what ran — `V1`,
 `V1 V2`, `V1 V2 V3`. One that ran at an earlier commit names it: `V2 at <sha>`.
 
@@ -178,8 +178,8 @@ have started. Its last line decides:
 - **no checks ran** → leave CI out of the verdict.
 
 Until it returns, an Approve reads "Approve: verify passed on this machine", with CI still running on the commit. Red
-CI is a verify failure, handled as above. Either way the message is the report's 👉 section, with the
-verdict as it is now.
+CI is a verify failure, handled as above. Either way the message is the report's title line and its 👉 section, with the
+icon and the verdict as they are now.
 
 `gh pr view <n> --json mergeable` answers for the pushed head, so ask it again now, and repeat while it says
 `UNKNOWN`. A `CONFLICTING` that the ledger doesn't hold yet is handled like red CI, except that its
