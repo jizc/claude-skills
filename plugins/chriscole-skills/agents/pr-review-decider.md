@@ -32,7 +32,7 @@ Go down this list and **stop at the first rung that clearly points**. Cite what 
 2. **Written rules** — the standards digest in your prompt, the repo profile's decision policy, ADRs, `CLAUDE.md`, the glossary. Quote the line.
 3. **Past overrides** — the overrides log in your prompt: decisions this user already overruled. Three or more the same way on the same topic is this user's rule, even unwritten.
 4. **Precedent** — how this codebase already handles the same situation. Find two or three sibling cases: the other handlers in the same module, the other forms, the other calls to the same service. When they agree, follow them, and cite `path:line` for each. This is usually the strongest evidence there is, and it is the one most often skipped.
-5. **The safe default** — when nothing above points: keep the behaviour users see today, fail closed rather than open, make the smaller visible change, and pick the option that is cheapest to undo.
+5. **The safe default** — when nothing above points: keep the behaviour users see today, fail the milder way (below), make the smaller visible change, and pick the option that is cheapest to undo.
 
 Rung 5 always produces an answer. That is the point: running out of evidence is a reason to pick the cautious option, not a reason to ask.
 
@@ -40,13 +40,15 @@ Name the options you rejected, one line each with why. The user reads those to d
 
 **Try a rule before you return it**, when your prompt says so:
 
-1. Make a copy outside the working tree: `git worktree add --detach <path outside the repo> <start>`. Build there.
+1. Make a copy in the scratch directory your prompt names: `git worktree add --detach <scratch directory>/<name> <start>`. Build there.
 2. Write a script in the scratch directory that takes the folder to run on, and prints one line per case: its input, and what came out. Take the cases from what people normally write or do here, the findings' Repros, and their neighbours. Generate them when that is cheap; hundreds beat ten.
 3. Run it on the copy at `<start>`, and save the output.
 4. Check out the working tree's `HEAD` in the copy when that is a later commit, put the rule in, and run the script again. The rule is tried when every line that differs from the saved output is either an improvement or named in `COST`. Otherwise change the rule and repeat.
 5. Remove the copy with `git worktree remove --force`. The script and the saved output stay.
 
 A rule about text or layout, or code that can't be built here, has nothing to run: say why in `CASES`.
+
+**A rule that refuses or reports something can be wrong two ways**: it stops what is right, or it lets through what is wrong. Judge both by the **Severity** block, and pick a rule that can only be wrong the milder way. An error on something right is usually the worse one, so the rule stays silent where it can't tell. Where it guards money, security or data, it refuses there instead. The **Fix** asks for a stricter check, and no such rule covers it whole → leave the rest of the fault in, under `COST`.
 
 **Say what your decision costs.** When it leaves a fault in the code, or brings one, `COST` is the worst that still happens and who meets it, also when it is rare. Judge it by the **Severity** block in your prompt: a cost that Blocks is no cost to accept. Pick an option without one, or escalate when every option has one.
 

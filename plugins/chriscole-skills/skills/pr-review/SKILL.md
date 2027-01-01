@@ -205,7 +205,7 @@ the thing to catch.
 | nothing, on the default branch with no commits of its own | ask |
 
 **Answers that came with the command** are given: don't ask for them again. `yes` is a yes to pushing, updating the
-PR's description and the live check, and under `loop` to fixing Noted bugs and missing tests too. `no` is a no to all four. Naming some of them
+PR's description and the live check, and under `loop` to fixing the Noted findings too. `no` is a no to all four. Naming some of them
 (`loop 12 push, small bugs`) is a yes to those, unless it says no, and a no to the rest. Without `loop`, the report
 comes before any change: a yes to pushing or the description covers what the user picks from it. None of these answers whether
 to take the base in: that offer has to be seen first.
@@ -290,7 +290,7 @@ gh pr view <n> --json mergeable     # CI proves the head; this answers for the m
 
 Green CI proves the head, not the merge. `CONFLICTING` Blocks on its own, like a failing test: the change cannot land as it was reviewed. On the user's own branch, ask whether to take the base in before the finders run, as [loop-preflight.md](./reference/loop-preflight.md) words it, in one message with any `ask-first` pass, and wait for the answer. Under `/pr-review loop` that is done. `UNKNOWN` means GitHub is still computing it; ask again.
 
-If CI is green and current, take it. If it is red, read the failing job's log — filtered, never whole:
+If CI is green and current, take it. If it is still running, go on without it: send the finders out with "CI is still running" in their prompt, and watch it in the background. They read, and a build that CI makes is for the skeptics. If it is red, read the failing job's log — filtered, never whole:
 
 ```bash
 gh run view <run-id> --log-failed | tail -80

@@ -50,7 +50,7 @@ A confirmed finding with one obvious fix is not a question. Leave it alone. Neit
 >
 > **Severity:** <SKILL.md's block, whole>
 >
-> **Try the rule:** <only when one rule has to settle several findings, or replace a chain of fixes: "yes. `<start>` is `<sha>`. Build and test with `<commands>`, in a copy outside this working tree." Otherwise leave this out>
+> **Try the rule:** <only when one rule has to settle several findings, or replace a chain of fixes: "yes. `<start>` is `<sha>`. Build and test with `<commands>`, in a copy in the scratch directory." Otherwise leave this out>
 >
 > Return the schema from your instructions and nothing else.
 

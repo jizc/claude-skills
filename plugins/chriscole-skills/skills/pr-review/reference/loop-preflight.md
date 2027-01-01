@@ -24,9 +24,8 @@ agent, and asks everything the loop will need **once, together**, so it can run 
   answer means something. Never push mid-loop;
 - **update the PR's description when done?** — only on the user's own PR. A yes covers what deliver.md **Closing** says,
   after the push, and correcting what the review finds wrong in the PR's text, as loop.md L1 says;
-- **fix the bugs this PR introduced, also when they are only Noted, and add the tests it lacks?** A yes
-  covers what the first review finds. What later rounds turn up is listed, except what a fix broke and the tests that a fix
-  lacks, as loop.md L1 says.
+- **fix this PR's small findings too, the Noted ones?** A yes covers bugs, missing tests, wording and broken rules that
+  the first review finds. Of what later rounds turn up, loop.md L1 says what goes in.
 
 **Ask at once.** The user has just pressed enter and is still there. One batch of commands is all it takes: the
 profile lookup (SKILL.md step 0), `gh pr view` with `mergeable`, `git status`, the names of the changed files, and
@@ -48,7 +47,7 @@ Reply **y** for all, **n** for none, or the numbers you want: **1 3**
 
 1. **Push when done** to `<branch>`, once verify passes. Otherwise the fixes stay local.
 2. **Keep the PR's description right**: correct what the review finds wrong in it, and what the fixes change.
-3. **Fix small bugs and missing tests too**, the ones this PR introduced. Otherwise the report lists them.
+3. **Fix the small things too**: this PR's small bugs, missing tests and unclear texts. Otherwise the report lists them.
 4. **Live check**: <what it tries, and what it runs on>.
 
 No answer in 3 minutes: I go on with none of them. Next time, `loop <n> yes` skips this.

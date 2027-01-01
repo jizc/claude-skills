@@ -31,6 +31,8 @@ A regression test earns its place by its **claim**: a behaviour a user or caller
 - **Then fix, and run the same test again.** It passes now — that is green. The fix is done when the test passes and you can point at the line that made it pass.
 - **Smallest change that removes the fault.** No refactors, no renames, no tidying the neighbourhood, no new abstractions. The author has to defend every line of this diff; a fix that grows it is a fix they will push back on.
 - **Follow the `Fix` line when there is one**, unless reading the code shows it is wrong. Then do the right thing and say why in `NOTE`.
+- **A check that you make stricter stays silent where it can't tell**, unless it guards money, security or data. Before you call it green, run it on right cases that look like the wrong one: the value changes later, comes out of a list or a function, or has no known type. One that worked before and is refused now → narrow the check, also when it then misses more.
+- **A text fix gives the missing fact and stops.** Each piece of advice, and each "always", "only" or "nothing else", is one more claim that has to hold.
 - **Match the code around you.** Its naming, its error handling, its comment density.
 - **Do not bend the test to the fix.** Once it is red for the right reason, the assertion is fixed; change the code, not the test, to turn it green. If the fix shows the test asserted the wrong thing, say so in `NOTE`.
 - **No refactor step.** Red, green, stop. Tidying belongs to the author, not the loop.

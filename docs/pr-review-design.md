@@ -22,6 +22,7 @@ text, add a line: the rule, then what happens without it. The story of a single 
 - **Finders read, and skeptics run.** A finder and its skeptic once built the same test project for one old bug, and the
   round waited 12 minutes for it.
 - **One untested check → go through the whole rule.** Reported one gap at a time, one access rule took four rounds.
+- **Finders don't wait for CI.** Three loops held them back 5 to 11 minutes for it, and reading the diff needs none of that.
 - **Look for other people's PRs before spending anything.** Five open PRs by colleagues already did parts of a stack that
   had been through more than twenty reviews. The lookup takes about five seconds.
 
@@ -30,6 +31,8 @@ text, add a line: the rule, then what happens without it. The story of a single 
 - **Findings go through skeptics**, though those refuted only 3 of 99. They mostly correct a trigger, a level or a fix.
 - **A rule that settles several findings is tried on ordinary cases first.** One decided by reading broke working code, and
   so did its repair.
+- **A stricter check stays silent where it can't tell.** In six of 16 loops, a fix for a missed mistake or a false error
+  refused something right that had worked. One took four attempts, until the rule could only remove errors.
 - **Findings with one concept go to a decider as one question, fixed ones included.** Fixed one case at a time, the same
   concept comes back in the next round or run. The ones that don't have to be fixed are shown too: one rule was thrown out
   within the hour, when the user picked the two findings it had left.
@@ -49,6 +52,8 @@ text, add a line: the rule, then what happens without it. The story of a single 
   three words.
 - **That yes also covers the tests that the loop's own fixes lack.** Two loops ended by asking about such gaps, and the user
   picked every one. In one of them, the last answer, round and push were for nothing else.
+- **That yes covers wording too, and a late finding when a round follows anyway.** Four loops in a stack listed five such
+  findings as optional. Each was then fixed in the next PR, which had nothing to do with it.
 - **Look for shells that still run before the report.** An agent that had handed in its report kept one looping for a day.
 - **The loop's steps are in files of their own.** As one file, 41,000 characters were read in every loop.
 

@@ -67,12 +67,12 @@ is not `brought`. The loop repairs what it broke: a `brought` finding that is on
 - **Decided for you** → `ruled-fine`. **Needs your decision** → `escalated`: nobody in the loop decides it.
 - **Noted** → `noted`. **Worth its own PR** → `adjacent`. Both stay out, except the Noted ones the user
   picked and the older ones they folded in: those go in as `open`, marked `picked`. An older one that an earlier run
-  listed is looked up again first, as SKILL.md 7c says. With a yes to preflight's question about Noted bugs, so does
-  every `noted` finding from the first review that has not failed two attempts, where something goes wrong for whoever
-  uses the product that didn't, or clearly less, at the `<PR base>`, or where a test is missing or weak and the repo has
-  a harness that can run it. One that is only clumsy wording or a broken rule waits for a pick by number, and so does
-  one that a later step turns up. Two kinds go in all the same: a `brought` one, and, with that yes, a missing or weak
-  test that L4 finds for what the loop's own fixes changed. When L4 finds it in a round that changed only tests, it waits.
+  listed is looked up again first, as SKILL.md 7c says. With a yes to preflight's question about small
+  findings, so does every `noted` finding of this PR: a bug, a missing or weak test that a harness in the repo can run,
+  clumsy wording, a broken rule. One that has failed two attempts waits for a pick by number. So does one that a later
+  step turns up, unless other findings already call for another round: then it joins that round. Two kinds call for a
+  round themselves: a `brought` one, and, with that yes, a missing or weak test that L4 finds for what the loop's own
+  fixes changed. When L4 finds it in a round that changed only tests, it waits.
 
 Later steps add `held`, `fixed`, `stuck`, `dropped`, and `candidate`: claimed, with no skeptic's verdict yet.
 
