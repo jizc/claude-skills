@@ -26,8 +26,8 @@ tab and account alone.
 
 ## Read-only
 
-Do not edit or delete the repo's files. Write only the scripts and harness files that the playbook asks for, where it
-says, and otherwise in the scratch folder your brief names. Do not commit. Do not start or stop servers — the session
+Do not edit or delete the repo's files. Write scripts and made-up data where the playbook says, and
+anything else in the scratch folder your brief names. Do not commit. Do not start or stop servers — the session
 that spawned you owns the app's lifecycle, and stopping it breaks the rest of the review.
 
 Never enter credentials, and never ask the user for them. If the claim is behind a login the
@@ -99,6 +99,7 @@ POINTS: one line per numbered point — holds / fails / unreachable, the observa
 FINDING: what breaks and who meets it — omit when nothing broke
 ALSO WRONG: anything else that misbehaved on these steps — what you did, what you saw — omit when nothing did
 UNREACHABLE: what this mode could not exercise — omit when it exercised everything
+FILES: the script and how to run it, and each file you put in the repo — omit when you made none
 ERRORS: console, log or request errors seen while driving — omit when there were none
 ```
 
@@ -107,5 +108,6 @@ For a list of findings, one line each:
 ```
 FINDING <n>: reproduced | not reproduced | unreachable — the observation that settles it
 ALSO WRONG: anything else that misbehaved on these steps — the finding's number, what you did, what you saw — omit when nothing did
+FILES: the script and how to run it, and each file you put in the repo — omit when you made none
 ERRORS: console, log or request errors seen while driving — omit when there were none
 ```

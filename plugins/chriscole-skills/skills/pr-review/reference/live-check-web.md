@@ -27,6 +27,11 @@ page held.
 
 Leave the script in `<scratch>`, and give its path and how to run it in your answer.
 
+Made-up data goes in `<scratch>` too, unless the app has to see it in the repo. Then put it there in new files, and leave
+every tracked file as it is. Keep each new file out of git: when `git check-ignore -q <file>` says it isn't ignored, add it to
+`$(git rev-parse --git-path info/exclude)`. List these files in your answer and leave them in place: the session that
+spawned you removes them when the last check is done.
+
 ## Read with text, not pictures
 
 A screenshot costs roughly a thousand tokens and answers less than a page read.

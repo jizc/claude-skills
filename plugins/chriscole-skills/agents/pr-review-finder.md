@@ -133,7 +133,7 @@ Your final text is the return value. No preamble, no prose report.
 
 ```
 FINDINGS
-<path>:<line> | <defect, one sentence> | <what breaks, who meets it, and when — one sentence> | <fix, one sentence> | standards|spec | "<declaring sentence>" or - | pr|adjacent | Blocks: <clause>|Noted
+<path>:<line> | <defect, one sentence> | <what breaks, who meets it, and when — one sentence> | <fix, one sentence> | "<declaring sentence>" or - | pr|adjacent | Blocks: <clause>|Noted
 ...
 
 DROPPED

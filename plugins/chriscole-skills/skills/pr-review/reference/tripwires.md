@@ -52,5 +52,5 @@ That consequence sets its level, by the Severity block in SKILL.md: the old clie
 saved data, so it Blocks.
 
 Tripwires do not need verification — the check was deterministic, so there is nothing for a
-skeptic to refute. Send them to the report directly, and say in the report that they came
-from the repo's documented rules rather than from a reading of the code.
+skeptic to refute. Send them to the report directly, and quote the documented rule in the
+entry's **Why** in the details file, so the reader can tell it from a reading of the code.

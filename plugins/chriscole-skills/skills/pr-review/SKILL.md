@@ -169,8 +169,8 @@ A pass that fires produces one of three things:
   other. A pass does not get to skip verification because the repo asked for it.
 - **A question** — the profile says a hit is one. It claims no defect, so a skeptic has nothing to
   refute: it skips step 6 and goes to step 6c.
-- **A fact** — it ran, it passed, nothing to report. Say so in one clause in the report's
-  second line, next to build and tests.
+- **A fact** — it ran, it passed, nothing to report. Say so in one clause in the details
+  file's facts row (report.md, **The details file**), next to build and tests.
 
 **A pass the profile marks `ask-first` is a question to the user, before it runs.** Say what it
 would do, what it would cost, and what it would tell you that the diff alone cannot. Then end the turn and wait.
@@ -490,7 +490,7 @@ Each prompt carries **one** claim and nothing else — no other findings, no vot
 
 Then apply the verdicts. A refuted finding stays out of the report, however plausible it read:
 
-- **confirmed** → it goes in the report. The skeptic's `REPRO` is the evidence, and it carries through to the report's own `Repro` bullet.
+- **confirmed** → it goes in the report. The skeptic's `REPRO` is the evidence, and it carries through to the `Repro` bullet in the details file.
 - **confirmed with no `REPRO`** → treat it as refuted. A skeptic that cannot say what sets the fault off has agreed with the finder rather than tested it, and agreement is the thing this pass exists to replace.
 - **refuted** → dropped. Count it, and add its line to the refuted log ([The PR's logs](#the-prs-logs)).
 - **unsettled** → step 6c, with what would settle it. Not the report — not yet.

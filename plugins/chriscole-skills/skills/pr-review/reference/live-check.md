@@ -69,8 +69,8 @@ and step 6b.
 **A script is the third driver**, when Playwright and a Chrome can run here. Use it when the session has neither
 browser, and for what nobody can click by hand: a race, a slow load, made-up data. The live checker writes it in
 `<scratch>` and runs it with `Bash`. On step 1's inline path run it yourself: it prints a few lines. Made-up data
-goes in `<scratch>`, or, where the app has to see it, in new files kept out of git the way `<scratch>` is. Never edit a
-tracked file for it, and remove them when the last check is done.
+goes where the playbook's **A script** says. Remove what it put in the repo when the last check is done, and not
+before: verify's V3 can need it again.
 
 **A claim that a bug is gone needs the old code to show the bug**, with the same script. Do that run here, once no
 agent is reading the tree, on a dev server that reloads its files: `bash <skill dir>/scripts/on-base.sh <PR base>
@@ -85,7 +85,7 @@ reader knows the premise went unexercised and how to exercise it.
 
 Its result behaves like any other pass: findings, `ALSO WRONG` included, join the candidate pool and go through a skeptic
 in step 6, or one of their own when they come back later, with the observation as evidence, which is the strongest kind. A point that failed only because of the check's own data or setup is `unreachable`: say so in the facts row. A clean run is a fact —
-say so in the report's second line, naming the medium and the backend, so the reader knows the
+say so in the facts row too, naming the medium and the backend, so the reader knows the
 feature was exercised and against what.
 
 **A live check has two jobs, and one yes covers both.** The premise is checked while the finders
