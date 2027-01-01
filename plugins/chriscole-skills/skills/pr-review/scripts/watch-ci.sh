@@ -9,7 +9,8 @@
 # Exits 0 when CI passed, 1 when it failed, 3 when it can't tell. Run from the repo, after the push.
 set -uo pipefail
 
-pr=${1:?usage: watch-ci.sh <pr-number> [<sha>]}
+pr=${1:-}
+case $pr in ''|*[!0-9]*) echo "usage: watch-ci.sh <pr-number> [<sha>]" >&2; exit 2 ;; esac
 sha=$(git rev-parse "${2:-HEAD}") || exit 3
 pause=${WATCH_CI_PAUSE:-15}
 branch=$(gh pr view "$pr" --json headRefName --jq .headRefName 2>/dev/null) || { echo "watch-ci: no PR $pr" >&2; exit 3; }
