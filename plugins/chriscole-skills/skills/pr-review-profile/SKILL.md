@@ -104,7 +104,8 @@ evidence. The usual questions:
 
 - **What has slipped through review here and hurt?** Name the candidates the `fix` and `revert`
   history suggests. This is the question whose answer is least likely to be written down. Ask with it for the
-  three to five **worst outcomes**, the ones that must never happen here, and offer your own list.
+  three to five **worst outcomes**, the ones that must never happen here, and offer your own list. Two of them pull
+  against each other (step 4) → ask which one is worse.
 - **What should a review stop reporting?** Offer the findings reviewers waved off.
 - **Rules and extra passes only comments or issues support** — keep or drop, one by one.
 - **Which written rules should hold up a merge by themselves?** By default a breach blocks only through what it
@@ -142,7 +143,10 @@ to production. Every row of the step 0 table is a possible section. These need m
   where a finder applies it.
 - **Worst outcomes** — three to five, each one sentence about something a person would meet ("publishes without a
   confirming click"), with no cause named. A review traces each back to every path that could cause it, across
-  areas, so pick the ones bad enough to Block in [pr-review's Severity](../pr-review/SKILL.md#severity).
+  areas, so pick the ones bad enough to Block in [pr-review's Severity](../pr-review/SKILL.md#severity). Two can pull
+  against each other, such as "a correct script is refused" and "a mistake passes the check". Where the code can't
+  tell which it has, a review then finds a blocker whatever the code does. Write under **Decision policy** which one
+  is worse there, and keep only that one here.
 - **Rules that block** — write `blocks` on a tripwire row or a digest rule only when the user said so in step 3.
   Without it, what the breach does sets its level.
 - **Extra passes** — the trigger, whether it is `ask-first`, and whether a hit is a finding or a question.
@@ -177,8 +181,8 @@ cut what fails:
   merge method; a sample commit's are `<commit>^ <commit>`. A real defect proves the check. A check whose hit is the
   verdict, and that fires on harmless merges, is noise or a rule the team no longer holds: cut it, or ask. One that only finds
   the lines the row's condition is about may hit harmlessly, as long as the hits are few.
-- **Worst outcomes** — the act each one names exists in the code, and the diff of at least one sample PR could reach
-  it.
+- **Worst outcomes** — the act each one names exists in the code, the diff of at least one sample PR could reach
+  it, and no two pull against each other. A pair that does is a question for the user: which one is worse.
 - **Rules in the standards digest** — the source says what the rule claims, and the sample PRs that trigger
   it, bodies included, mostly live up to it.
 - **What not to report** — the reason is true today: plant what an analyzer is said to catch, and see that
