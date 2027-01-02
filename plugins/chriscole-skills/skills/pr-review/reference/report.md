@@ -109,7 +109,7 @@ The title is bold italic text and not a heading: a terminal would style the emoj
 **An entry** has three parts, in every group:
 
 1. **The title**: what goes wrong, in plain language.
-2. **One sentence** with what the title leaves out: who meets it and when, or what they are left with. A second one carries only what the reader needs in order to answer: "This one blocks the merge.", a related issue, or why a **Your call** is open. A **Step back** or overlap entry takes the sentences its facts need (below).
+2. **One sentence** with what the title leaves out: who meets it and when, or what they are left with. A second one carries only what the reader needs in order to answer: "This one blocks the merge.", a related issue, or why a **Your call** is open. A **Step back** or overlap entry (below), or one for a chain's answer that failed (loop-chain.md), takes the sentences its facts need.
 3. **One line starting with ↳**, on its own:
    - *Fix:* one sentence. A **Decided** choice with a real alternative is said in it: "reject it, as the import does, instead of a default". A second one carries only its `COST`, or what makes it big when it is more than a few lines.
    - *Ruled fine:* the reason in one sentence, then `Say "overrule 5" to change it.` The worst that still goes wrong gets a sentence between them when the entry hasn't said it.

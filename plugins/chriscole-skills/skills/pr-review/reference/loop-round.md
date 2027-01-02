@@ -100,7 +100,7 @@ Then three more fields of a `fixed` one:
 Only when something waits on a choice: a fixer returned `needs-decision`, a fix is **held**, an L3 skeptic
 left a fix unsettled, or there is a chain (L4). The first two, when they come from this round's fixers, run
 now, with every fixer back and the tree quiet. What L3 raises runs in the next round's L2b, or, when no round
-follows, before L5 commits. A reworded comment is asked about at once ([loop-authors-lines.md](./loop-authors-lines.md)). What L4 raises, and any chain, runs right after L4, before L5 commits, in every round.
+follows, before L5 commits. A reworded comment is asked about at once ([loop-authors-lines.md](./loop-authors-lines.md)). What L4 raises runs right after L4, before L5 commits, in every round. So does a chain that [loop-chain.md](./loop-chain.md) sends to a decider.
 
 Spawn one `pr-review-decider` per question, **all in a single message**, with
 [decide.md](./decide.md)'s prompt: the question is the fixer's `NOTE`, the competing shapes are its
