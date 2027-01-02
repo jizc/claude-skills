@@ -168,9 +168,10 @@ back to L2 with it.
 **When no round follows** → read [loop-take-out.md](./loop-take-out.md), **The machine is red**: it finds the group that
 turns it red and takes that out. A red machine makes no repair round due, since nothing is committed yet.
 
-**Then one skeptic per fixed finding**, a `pr-review-verifier` with the claim as it was, all in a single
-message, and L4's finders in that message too. All of them only read: change nothing in the tree until the last one
-is back.
+**Then one skeptic per fix**, a `pr-review-verifier` with the claim as it was, all in a single message, and L4's
+finders in that message too. Findings that one rule or one change settles are one fix: their skeptic gets the lines from
+**Claim** to **Rule**, and **The regression test**, once for each, under its id. All of them only read: change nothing in
+the tree until the last one is back.
 
 > Try to refute this claim about `<repo path>`, as the code stands in the working tree now.
 >

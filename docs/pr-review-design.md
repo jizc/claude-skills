@@ -29,6 +29,9 @@ text, add a line: the rule, then what happens without it. The story of a single 
 ## Skeptics and deciders
 
 - **Findings go through skeptics**, though those refuted only 3 of 99. They mostly correct a trigger, a level or a fix.
+- **Findings that one change settles share the skeptic that re-checks it.** With one each, a loop spent 54 skeptics, a
+  quarter of its tokens, on reading the same few changes. All 54 said that the fix held, and the finder that re-read each
+  round reported every new blocker. They aren't left out: in another loop, they found false errors that it had missed.
 - **A rule that settles several findings is tried on ordinary cases first.** One decided by reading broke working code, and
   so did its repair.
 - **A stricter check stays silent where it can't tell.** In six of 16 loops, a fix for a missed mistake or a false error
