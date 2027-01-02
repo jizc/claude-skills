@@ -41,6 +41,9 @@ text, add a line: the rule, then what happens without it. The story of a single 
 
 - **Another agent re-reads every round, however small**, and the skeptic on a fix is asked what worked before. In the longest
   loop, 17 of 36 fixes repaired what its own fixes had broken or left half done.
+- **When a decider's answer to a chain of fixes brings a blocker, the loop stops.** One loop asked three times, and each
+  answer brought new blockers: four rounds and 95 agents, with nothing pushed. The way out was for the PR to promise
+  less, which no decider may choose. Of four loops with a chain, the rule stops that one, and one that later converged.
 - **The verdict comes before the fixes.** Users waited 84 to 125 minutes to see one.
 - **The live check only tries what would block.** Trying 15 confirmed findings took 45 minutes and changed no verdict. It
   stays, since once it was the only pass that saw the app crash.

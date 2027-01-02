@@ -252,8 +252,9 @@ one. Otherwise it keeps its id and its state, except that a `noted`, `adjacent` 
 becomes `open` or `author-step`, without the `picked` mark, and `from` the finding whose fix did that.
 
 **A chain** is a new `open` finding, `from` one that is itself `from` another. So are three or more new `open`
-findings of one round under the same concept, together with the fixes they are `from`. There is one → read
-[loop-chain.md](./loop-chain.md) right after L4: it goes to a decider before any fixer gets it.
+findings of one round under the same concept, together with the fixes they are `from`. There is one, or a new finding
+that Blocks is `from` one marked `chain` → read [loop-chain.md](./loop-chain.md) right after L4: it says whether a
+decider gets it or the loop stops.
 
 ### L5. Commit the round
 

@@ -132,7 +132,7 @@ anything pushed. Facts row: `verify **passed** at <final short sha>`, with what 
 **Fails** → nothing is pushed, the verdict is not Approve, and every failure is reported like any
 finding, effect first, so the user sees what the fix broke. Then:
 
-- **Rounds left**, a repair round (loop.md) included — each failure becomes a finding, `V<k>-1`, `V<k>-2`, …, `open`, its failing line
+- **Rounds left**, a repair round (loop.md) included, and no chain's answer has failed (loop.md L7) — each failure becomes a finding, `V<k>-1`, `V<k>-2`, …, `open`, its failing line
   or the skeptic's `REPRO` as its Repro. A V1 failure is its own red, as loop L3 says. Back to loop
   L2; the round cap still holds.
 - **No round left**, or the loop stopped. See below.

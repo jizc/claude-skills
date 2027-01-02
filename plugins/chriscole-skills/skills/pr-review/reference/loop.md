@@ -17,7 +17,8 @@ round come on top of it:
 
 **No round follows** once the cap is reached and none on top of it is due, or once a finding that is not `picked` has
 failed two attempts; for a `picked` one, when it has failed two itself. In the last round, go by that until one on
-top turns out to be due. Steps below name what changes then.
+top turns out to be due. None follows either once a chain's answer has failed ([loop-chain.md](./loop-chain.md)), even
+one that is due. Steps below name what changes then.
 
 **The user says to stop looking** ("just fix what's open") → from then on leave out L4's finders and
 verify's V2. Every other check stays, the skeptic for each `candidate` too. What was left out goes under **Not checked** (report.md, **The ending**).
@@ -136,7 +137,8 @@ Read [loop-round.md](./loop-round.md) and follow it: fix (L2), decide (L2b), pro
 - a finding that is not `picked` has failed **two** attempts since the last answer → `stuck`;
 - the round cap has been reached, and no round on top is due: no answer waits, and the repair round has run or no
   `open` finding is `brought`;
-- nothing is `open` or `held`, and a finding that Blocks is `escalated`, `stuck` or `author-step`.
+- nothing is `open` or `held`, and a finding that Blocks is `escalated`, `stuck` or `author-step`;
+- a chain's answer has failed.
 
 A stop still goes through L7 when any round committed: the report must say whether those commits broke
 anything.
@@ -154,7 +156,8 @@ L1 kept from the review. The fixed findings' `TEST` lines are what V1 looks for 
 
 - **Passes** → **green**, when the loop converged. On to L8.
 - **Fails, after a converged loop with rounds left**, or a repair round for what a fix brought → every failure goes
-  into the ledger as `V<k>-<n>`, `open`, marked as L1 says, and the loop goes on from L2, with the rounds it has left.
+  into the ledger as `V<k>-<n>`, `open`, marked as L1 says. One that is `from` a finding marked `chain` → read
+  loop-chain.md, since the loop may stop here. Otherwise the loop goes on from L2, with the rounds it has left.
 - **Fails with no round left, or after a stop** → verify.md's **No round left** finds the cause and reports it.
 
 Say one line when it ends: `Verify: build and 412 tests green, 6 fix tests green, fixes read

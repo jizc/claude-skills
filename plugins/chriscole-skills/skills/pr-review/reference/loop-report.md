@@ -58,7 +58,8 @@ ever comes back, it is news. Do it again after the answer, and put back the line
 **Then print it.** Its entries, and the questions in its 👉 section, cover the choices
 below that apply, each in the group and the words report.md gives it. None applies → ask nothing:
 do what **After the answer** says first, and end the turn with the report. Of what is `open` now, the rounds an
-answer starts fix only what the answer names:
+answer starts fix only what the answer names. A chain's answer that failed is asked about, and its answer applied, as
+[loop-chain.md](./loop-chain.md) says, in place of 1 to 4 for its findings:
 
 1. **Needs your decision** items — an answer that accepts the code as it is makes its item `ruled-fine`. The
    others become **Decided** lines, each item's `REPRO` from `<scratch>/pr-<n>-repros.md` becomes its Repro

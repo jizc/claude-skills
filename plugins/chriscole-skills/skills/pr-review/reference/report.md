@@ -97,7 +97,7 @@ The title is bold italic text and not a heading: a terminal would style the emoj
 
 | Ruling | Group |
 |---|---|
-| **Needs your decision**, a `stuck` finding, **Step back**, a fix that broke something (loop-report.md, item 2) | 🤔 **Your call** |
+| **Needs your decision**, a `stuck` finding, **Step back**, a chain's answer that failed (loop-chain.md), a fix that broke something (loop-report.md, item 2) | 🤔 **Your call** |
 | **Change before merge** (it Blocks), an `author-step` | 🛠️ **Fix now**, before the others, ending with "This one blocks the merge." |
 | **Noted**, and you recommend the fix | 🛠️ **Fix now** |
 | **Noted**, any other; rewriting the PR's description (deliver.md **Closing**; its *Fix* says that it happens after the push) | 💡 **Fix too, if you want** |
